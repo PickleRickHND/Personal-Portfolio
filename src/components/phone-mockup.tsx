@@ -17,11 +17,13 @@ export function PhoneMockupDuo({
   const frontSrc = frames[active] ?? frames[0];
   const backSrc = length > 1 ? frames[(active + 1) % length] : frontSrc;
 
+  // Entre 768 y 1279 px la columna del proyecto destacado es angosta (~260 px):
+  // teléfonos compactos; las posiciones amplias empiezan en xl.
   return (
-    <div className="relative mx-auto h-[460px] w-full max-w-[380px] sm:max-w-[480px] md:h-[520px] md:max-w-none">
+    <div className="relative mx-auto h-[460px] w-full max-w-[380px] sm:max-w-[480px] md:h-[400px] md:max-w-none xl:h-[520px]">
       {/* Back phone — shifted right */}
       <motion.div
-        className="absolute right-[8%] top-2 h-[380px] w-[170px] overflow-hidden rounded-[28px] border-[6px] border-[#1a1814] bg-ink-inset shadow-[0_40px_80px_rgba(0,0,0,0.5)] sm:right-10 sm:h-[420px] sm:w-[200px] md:right-16 md:top-2 md:h-[470px] md:w-[230px] md:border-8 md:rounded-[32px]"
+        className="absolute right-[8%] top-2 h-[380px] w-[170px] overflow-hidden rounded-[28px] border-[6px] border-[#1a1814] bg-ink-inset shadow-[0_40px_80px_rgba(0,0,0,0.5)] sm:right-10 sm:h-[420px] sm:w-[200px] md:right-2 md:top-2 md:h-[310px] md:w-[150px] xl:right-16 xl:top-2 xl:h-[470px] xl:w-[230px] xl:border-8 xl:rounded-[32px]"
         initial={{ opacity: 0, y: 20, rotate: 0 }}
         whileInView={{ opacity: 1, y: 0, rotate: 6 }}
         viewport={{ once: true, amount: 0.35 }}
@@ -40,7 +42,7 @@ export function PhoneMockupDuo({
               src={backSrc}
               alt={`${alt} — secondary`}
               fill
-              sizes="(min-width: 768px) 230px, (min-width: 640px) 200px, 170px"
+              sizes="(min-width: 1280px) 230px, (min-width: 768px) 150px, (min-width: 640px) 200px, 170px"
               quality={88}
               className="object-cover"
             />
@@ -49,7 +51,7 @@ export function PhoneMockupDuo({
       </motion.div>
       {/* Front phone — overlaps from the left */}
       <motion.div
-        className="absolute left-[8%] top-7 z-10 h-[380px] w-[170px] overflow-hidden rounded-[28px] border-[6px] border-[#1a1814] bg-ink-inset shadow-[0_40px_80px_rgba(0,0,0,0.5)] sm:left-10 sm:h-[420px] sm:w-[200px] md:left-auto md:right-44 md:top-7 md:h-[470px] md:w-[230px] md:border-8 md:rounded-[32px]"
+        className="absolute left-[8%] top-7 z-10 h-[380px] w-[170px] overflow-hidden rounded-[28px] border-[6px] border-[#1a1814] bg-ink-inset shadow-[0_40px_80px_rgba(0,0,0,0.5)] sm:left-10 sm:h-[420px] sm:w-[200px] md:left-2 md:top-10 md:h-[310px] md:w-[150px] xl:left-auto xl:right-44 xl:top-7 xl:h-[470px] xl:w-[230px] xl:border-8 xl:rounded-[32px]"
         initial={{ opacity: 0, y: 20, rotate: 0 }}
         whileInView={{ opacity: 1, y: 0, rotate: -4 }}
         viewport={{ once: true, amount: 0.35 }}
@@ -68,7 +70,7 @@ export function PhoneMockupDuo({
               src={frontSrc}
               alt={`${alt} — primary`}
               fill
-              sizes="(min-width: 768px) 230px, (min-width: 640px) 200px, 170px"
+              sizes="(min-width: 1280px) 230px, (min-width: 768px) 150px, (min-width: 640px) 200px, 170px"
               quality={88}
               className="object-cover"
               priority={active === 0}

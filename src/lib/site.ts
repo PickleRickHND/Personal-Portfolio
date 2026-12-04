@@ -1,4 +1,6 @@
-const DEFAULT_URL = "https://douglashedman.com";
+// Dirección pública real del portafolio (la misma que enlaza el CV). douglashedman.com
+// no está registrado: usarlo como canonical apuntaba a Google a un dominio inexistente.
+const DEFAULT_URL = "https://douglashedman.vercel.app";
 
 export function getSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;

@@ -105,6 +105,13 @@ describe("portfolio data", () => {
         expect(item.org.length).toBeGreaterThan(0);
       }
     }
+    // Toda la educación lleva descripción, igual que la maestría
+    for (const id of portfolio.education) {
+      expect(en.experience.items[id].summary.length).toBeGreaterThan(0);
+      expect(es.experience.items[id].summary.length).toBeGreaterThan(0);
+    }
+    // Misma cifra que el CV: "más de 5 aplicaciones web en producción"
+    expect(portfolio.stats[0]).toEqual({ n: "5+", labelKey: "projectsBuilt" });
     expect(es.experience.items.decorilla.period).toBe("Ago 2022 - Dic 2026");
     expect(en.experience.items.freelance.period).toBe("Feb 2026 - Present");
   });

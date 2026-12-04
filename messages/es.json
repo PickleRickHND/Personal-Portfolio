@@ -89,19 +89,19 @@
         "role": "Ingeniería en Sistemas",
         "org": "Universidad José Cecilio del Valle",
         "location": "Tegucigalpa",
-        "summary": ""
+        "summary": "Formación en programación, bases de datos, redes e ingeniería de software."
       },
       "codecademy": {
         "period": "Ago 2023 - Dic 2025",
         "role": "Certificaciones en Full-Stack Engineering y Computer Science",
         "org": "Codecademy",
         "location": "En línea",
-        "summary": ""
+        "summary": "Rutas Full-Stack Engineer (JavaScript, React, Node.js, Express y PostgreSQL) y Computer Science (Python, estructuras de datos, algoritmos y SQL)."
       }
     }
   },
   "stats": {
-    "projectsBuilt": "Proyectos construidos de punta a punta",
+    "projectsBuilt": "Aplicaciones web en producción",
     "automatedTests": "Pruebas automatizadas",
     "yearsExperience": "Años de experiencia",
     "languages": "Idiomas (i18n) entregados"

@@ -51,7 +51,7 @@ export const portfolio = {
     es: "/resume/Douglas_Hedman_CV_2026_ES.pdf",
   },
   stats: [
-    { n: "7", labelKey: "projectsBuilt" as const },
+    { n: "5+", labelKey: "projectsBuilt" as const },
     { n: "300+", labelKey: "automatedTests" as const },
     { n: "4+", labelKey: "yearsExperience" as const },
     { n: "5", labelKey: "languages" as const },

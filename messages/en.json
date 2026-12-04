@@ -89,19 +89,19 @@
         "role": "Systems Engineering",
         "org": "Universidad José Cecilio del Valle",
         "location": "Tegucigalpa",
-        "summary": ""
+        "summary": "Coursework in programming, databases, networking, and software engineering."
       },
       "codecademy": {
         "period": "Aug 2023 - Dec 2025",
         "role": "Full-Stack Engineering and Computer Science certifications",
         "org": "Codecademy",
         "location": "Online",
-        "summary": ""
+        "summary": "Full-Stack Engineer path (JavaScript, React, Node.js, Express, and PostgreSQL) and Computer Science path (Python, data structures, algorithms, and SQL)."
       }
     }
   },
   "stats": {
-    "projectsBuilt": "Projects built end to end",
+    "projectsBuilt": "Production web apps",
     "automatedTests": "Automated tests written",
     "yearsExperience": "Years of experience",
     "languages": "Languages (i18n) delivered"

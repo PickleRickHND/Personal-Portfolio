@@ -9,8 +9,8 @@ const BASE = "http://localhost:3000";
 const targets = [
   { label: "01-landing", url: `${BASE}/en` },
   { label: "02-prizio", url: `${BASE}/en/work/prizio` },
-  { label: "03-printshop", url: `${BASE}/en/work/printshop` },
-  { label: "04-pharmacy", url: `${BASE}/en/work/pharmacy` },
+  { label: "03-siac", url: `${BASE}/en/work/siac` },
+  { label: "04-delikatessen", url: `${BASE}/en/work/delikatessen` },
 ];
 
 const VIEWPORTS = [

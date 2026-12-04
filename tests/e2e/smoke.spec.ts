@@ -11,6 +11,7 @@ test.describe("Landing — EN", () => {
       page.getByText("Available for work", { exact: true })
     ).toBeVisible();
     await expect(page.locator("section#about")).toBeVisible();
+    await expect(page.locator("section#experience")).toBeVisible();
     await expect(page.locator("section#work")).toBeVisible();
     await expect(page.locator("section#stack")).toBeVisible();
     await expect(page.locator("section#contact")).toBeVisible();
@@ -58,6 +59,25 @@ test.describe("Landing — ES", () => {
   });
 });
 
+test.describe("Experience & education", () => {
+  test("lists jobs and education in EN", async ({ page }) => {
+    await page.goto("/en");
+    const section = page.locator("section#experience");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.getByText("Decorilla Interior Designs").first()).toBeVisible();
+    await expect(section.getByText("Master's in Cybersecurity")).toBeVisible();
+    await expect(section.getByText("Feb 2026 - Present")).toBeVisible();
+  });
+
+  test("lists jobs and education in ES", async ({ page }) => {
+    await page.goto("/es");
+    const section = page.locator("section#experience");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.getByText("Maestría en Ciberseguridad")).toBeVisible();
+    await expect(section.getByText("Ago 2022 - Dic 2026")).toBeVisible();
+  });
+});
+
 test.describe("Language switch", () => {
   test("toggles EN → ES", async ({ page, viewport }) => {
     test.skip(
@@ -97,7 +117,7 @@ test.describe("Project detail — Prizio (EN)", () => {
     );
     await expect(page.getByText("3,389").first()).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /PrintShop 504/i }).first()
+      page.getByRole("link", { name: /PetLab HN/i }).first()
     ).toBeVisible();
   });
 
@@ -107,12 +127,12 @@ test.describe("Project detail — Prizio (EN)", () => {
       "Click on next-project anchor is flaky on mobile emulator; covered at desktop viewport"
     );
     await page.goto("/en/work/prizio");
-    const next = page.getByRole("link", { name: /PrintShop 504/i }).last();
+    const next = page.getByRole("link", { name: /PetLab HN/i }).last();
     await next.scrollIntoViewIfNeeded();
     await next.click();
-    await expect(page).toHaveURL(/\/en\/work\/printshop/);
+    await expect(page).toHaveURL(/\/en\/work\/petlab/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "PrintShop"
+      "PetLab"
     );
   });
 });
@@ -124,9 +144,43 @@ test.describe("Project detail — Prizio (ES)", () => {
   });
 });
 
+test.describe("Project detail — SIAC (EN)", () => {
+  test("renders hero, gallery, outcomes and URL", async ({ page }) => {
+    await page.goto("/en/work/siac");
+    await expect(page).toHaveTitle(/SIAC/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "SIAC"
+    );
+    await expect(page.getByText("750+").first()).toBeVisible();
+    await expect(page.getByText("sistema-siac.com").first()).toBeVisible();
+    await expect(page.locator('main img[src*="siac"]').first()).toBeVisible();
+  });
+});
+
+test.describe("Project detail — Delikatessen (ES)", () => {
+  test("renders hero, gallery, outcomes and URL", async ({ page }) => {
+    await page.goto("/es/work/delikatessen");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Delikatessen"
+    );
+    await expect(page.getByText("500+").first()).toBeVisible();
+    await expect(page.getByText("delikatessenhn.com").first()).toBeVisible();
+    await expect(page.locator('main img[src*="deli"]').first()).toBeVisible();
+  });
+});
+
+test.describe("Retired projects", () => {
+  test("PrintShop and Pharmacy no longer resolve", async ({ request }) => {
+    for (const path of ["/en/work/printshop", "/es/work/pharmacy"]) {
+      const r = await request.get(path);
+      expect(r.status()).toBe(404);
+    }
+  });
+});
+
 test.describe("Last project wraps back to index", () => {
-  test("Pharmacy links back to home", async ({ page }) => {
-    await page.goto("/en/work/pharmacy");
+  test("El Arca links back to home", async ({ page }) => {
+    await page.goto("/en/work/arca");
     const backLink = page
       .getByRole("link", { name: /Back to index/i })
       .last();
@@ -147,6 +201,17 @@ test.describe("SEO surfaces", () => {
     expect(body).toContain("/es/work/prizio");
     expect(body).not.toContain("/work/spotify");
     expect(body).toContain("x-default");
+    // Dominio público real: douglashedman.com no está registrado
+    expect(body).toContain("https://douglashedman.vercel.app/en/work/siac");
+    expect(body).not.toContain("douglashedman.com");
+  });
+
+  test("canonical points to the public vercel.app domain", async ({ page }) => {
+    await page.goto("/es");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://douglashedman.vercel.app/es"
+    );
   });
 
   test("robots.txt responds 200", async ({ request }) => {

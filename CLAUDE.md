@@ -41,7 +41,7 @@ Scripts auxiliares en `scripts/`: `visual-capture.mjs` y `mobile-capture.mjs` (c
 
 ### Datos del portfolio
 
-- **Fuente única: `src/lib/portfolio-data.ts`** — tipos `Project`/`ProjectType`/`ProjectVisualMode`, los 7 proyectos (petlab, equine, prizio, folium, printshop, arca, pharmacy) y los datos de contacto/social. Agregar un proyecto = agregar entrada aquí + sus keys i18n + imágenes en `public/`.
+- **Fuente única: `src/lib/portfolio-data.ts`** — tipos `Project`/`ProjectType`/`ProjectVisualMode`, los 7 proyectos (siac, delikatessen, prizio, petlab, folium, equine, arca) y los datos de contacto/social. Agregar un proyecto = agregar entrada aquí + sus keys i18n + imágenes en `public/`.
 - MDX está configurado en `next.config.ts` (`@next/mdx` + remark-gfm) pero **sin uso actual**: `content/projects/` está vacío; los case studies se renderizan desde `portfolio-data.ts` + mensajes i18n.
 
 ### Componentes (`src/components/`)

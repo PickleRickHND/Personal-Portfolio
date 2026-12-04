@@ -19,16 +19,6 @@ const pairs = [
     ref: `${REF}/project-prizio.html`,
     impl: `${NEXT}/en/work/prizio`,
   },
-  {
-    label: "03-printshop",
-    ref: `${REF}/project-printshop.html`,
-    impl: `${NEXT}/en/work/printshop`,
-  },
-  {
-    label: "04-pharmacy",
-    ref: `${REF}/project-pharmacy.html`,
-    impl: `${NEXT}/en/work/pharmacy`,
-  },
 ];
 
 async function capture(url, path, opts = {}) {

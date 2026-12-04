@@ -4,13 +4,15 @@ import {
   SiClaude,
   SiCypress,
   SiDart,
+  SiDocker,
+  SiDrizzle,
   SiFilament,
   SiFirebase,
   SiFastapi,
   SiFlutter,
   SiGit,
+  SiGithubactions,
   SiGooglecloud,
-  SiGooglegemini,
   SiJavascript,
   SiLaravel,
   SiLeaflet,
@@ -26,12 +28,15 @@ import {
   SiSentry,
   SiSupabase,
   SiTailwindcss,
+  SiTerraform,
   SiThreedotjs,
   SiTypescript,
   SiVercel,
   SiVitest,
   SiJest,
 } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { RiOpenaiFill } from "react-icons/ri";
 import type { ComponentType, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
@@ -72,6 +77,7 @@ const MAP: Record<string, ComponentType<IconProps>> = {
   "Node.js": SiNodedotjs,
   Firebase: SiFirebase,
   Supabase: SiSupabase,
+  Drizzle: SiDrizzle,
   Laravel: SiLaravel,
   Livewire: SiLivewire,
   Filament: SiFilament,
@@ -89,11 +95,15 @@ const MAP: Record<string, ComponentType<IconProps>> = {
   Sentry: SiSentry,
   // DevOps
   Git: SiGit,
+  "GitHub Actions": SiGithubactions,
   Vercel: SiVercel,
   GCP: SiGooglecloud,
+  AWS: FaAws,
+  Docker: SiDocker,
+  Terraform: SiTerraform,
   // AI
   "Claude Code": SiClaude,
-  Gemini: SiGooglegemini,
+  Codex: RiOpenaiFill,
   Cursor: CursorMark,
 };
 

@@ -3,13 +3,13 @@ export type ProjectType = "mobile" | "web";
 export type ProjectVisualMode = "phones" | "desktop";
 
 export type ProjectI18nKey =
-  | "petlab"
-  | "equine"
+  | "siac"
+  | "delikatessen"
   | "prizio"
+  | "petlab"
   | "folium"
-  | "printshop"
-  | "arca"
-  | "pharmacy";
+  | "equine"
+  | "arca";
 
 export type Project = {
   id: string;
@@ -42,6 +42,10 @@ export const portfolio = {
     twitter: "DouglasHedman10",
     instagram: "douglashedman10",
   },
+  // Ids de la sección "Experiencia y educación"; los textos viven en messages
+  // (`experience.items.<id>`), en orden cronológico inverso.
+  experience: ["decorilla", "freelance"],
+  education: ["unitec", "ujcv", "codecademy"],
   resume: {
     en: "/resume/Douglas_Hedman_CV_2026_EN.pdf",
     es: "/resume/Douglas_Hedman_CV_2026_ES.pdf",
@@ -55,16 +59,58 @@ export const portfolio = {
   stack: {
     Languages: ["TypeScript", "JavaScript", "Dart", "Python", "PHP"],
     Frontend: ["Next.js", "React", "Angular", "Flutter", "Tailwind", "Three.js", "Leaflet"],
-    Backend: ["Laravel", "Livewire", "Filament", "Node.js", "FastAPI", "Firebase", "Supabase"],
+    Backend: ["Laravel", "Livewire", "Filament", "Node.js", "FastAPI", "Firebase", "Supabase", "Drizzle"],
     Databases: ["PostgreSQL", "MySQL", "Redis"],
     Testing: ["Cypress", "Playwright", "Vitest", "Pest", "Jest", "Flutter Test"],
     Observability: ["Sentry"],
-    DevOps: ["Git", "Vercel", "GCP"],
-    AI: ["Claude Code", "Gemini", "Cursor"],
+    DevOps: ["Git", "GitHub Actions", "Vercel", "GCP", "AWS", "Docker", "Terraform"],
+    AI: ["Claude Code", "Codex", "Cursor"],
   } satisfies Record<string, string[]>,
 } as const;
 
 export const projects: Project[] = [
+  {
+    id: "siac",
+    slug: "siac",
+    name: "SIAC",
+    year: "2026",
+    i18nKey: "siac",
+    stack: ["Next.js 16", "Supabase", "Drizzle", "Sentry"],
+    image: "/img/portfolio/siac1.png",
+    image2: "/img/portfolio/siac2.png",
+    gallery: [
+      "/img/portfolio/siac1.png",
+      "/img/portfolio/siac2.png",
+      "/img/portfolio/siac3.png",
+      "/img/portfolio/siac4.png",
+    ],
+    mobileGallery: ["/img/portfolio/siac_m1.png", "/img/portfolio/siac_m2.png"],
+    type: "web",
+    mode: "desktop",
+    url: "sistema-siac.com",
+    featured: true,
+  },
+  {
+    id: "delikatessen",
+    slug: "delikatessen",
+    name: "Delikatessen Honduras",
+    year: "2026",
+    i18nKey: "delikatessen",
+    stack: ["Next.js 16", "React 19", "Tailwind 4", "Resend"],
+    image: "/img/portfolio/deli1.png",
+    image2: "/img/portfolio/deli2.png",
+    gallery: [
+      "/img/portfolio/deli1.png",
+      "/img/portfolio/deli2.png",
+      "/img/portfolio/deli3.png",
+      "/img/portfolio/deli4.png",
+    ],
+    mobileGallery: ["/img/portfolio/deli_m1.png", "/img/portfolio/deli_m2.png"],
+    type: "web",
+    mode: "desktop",
+    url: "delikatessenhn.com",
+    featured: true,
+  },
   {
     id: "prizio",
     slug: "prizio",
@@ -82,52 +128,6 @@ export const projects: Project[] = [
     ],
     type: "mobile",
     mode: "phones",
-    url: null,
-    featured: true,
-  },
-  {
-    id: "printshop",
-    slug: "printshop",
-    name: "PrintShop 504",
-    year: "2024",
-    i18nKey: "printshop",
-    stack: ["Next.js", "Supabase", "React-PDF", "Zustand"],
-    image: "/img/portfolio/printshop1.png",
-    image2: "/img/portfolio/printshop2.png",
-    gallery: [
-      "/img/portfolio/printshop1.png",
-      "/img/portfolio/printshop2.png",
-      "/img/portfolio/printshop3.png",
-      "/img/portfolio/printshop4.png",
-      "/img/portfolio/printshop5.png",
-      "/img/portfolio/printshop6.png",
-    ],
-    mobileGallery: [
-      "/img/portfolio/printshop7.png",
-      "/img/portfolio/printshop8.png",
-      "/img/portfolio/printshop9.png",
-    ],
-    type: "web",
-    mode: "desktop",
-    url: "printshop504.com",
-    featured: true,
-  },
-  {
-    id: "equine",
-    slug: "equine",
-    name: "Equine Digestive Atlas",
-    year: "2026",
-    i18nKey: "equine",
-    stack: ["Next.js 16", "React Three Fiber", "Three.js", "Blender"],
-    image: "/img/portfolio/equine1.png",
-    image2: "/img/portfolio/equine2.png",
-    gallery: [
-      "/img/portfolio/equine1.png",
-      "/img/portfolio/equine2.png",
-    ],
-    mobileGallery: ["/img/portfolio/equine_m1.png"],
-    type: "web",
-    mode: "desktop",
     url: null,
     featured: true,
   },
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     id: "folium",
     slug: "folium",
     name: "Folium Labs",
-    year: "2025",
+    year: "2026",
     i18nKey: "folium",
     stack: ["Next.js 16", "TypeScript", "MDX", "Resend"],
     image: "/img/portfolio/folium1.png",
@@ -178,6 +178,25 @@ export const projects: Project[] = [
     type: "web",
     mode: "desktop",
     url: "folium-labs.com",
+    featured: false,
+  },
+  {
+    id: "equine",
+    slug: "equine",
+    name: "Equine Digestive Atlas",
+    year: "2026",
+    i18nKey: "equine",
+    stack: ["Next.js 16", "React Three Fiber", "Three.js", "Blender"],
+    image: "/img/portfolio/equine1.png",
+    image2: "/img/portfolio/equine2.png",
+    gallery: [
+      "/img/portfolio/equine1.png",
+      "/img/portfolio/equine2.png",
+    ],
+    mobileGallery: ["/img/portfolio/equine_m1.png"],
+    type: "web",
+    mode: "desktop",
+    url: null,
     featured: false,
   },
   {
@@ -201,32 +220,6 @@ export const projects: Project[] = [
     type: "web",
     mode: "desktop",
     url: "elarcadehonduras.org",
-    featured: false,
-  },
-  {
-    id: "pharmacy",
-    slug: "pharmacy",
-    name: "Hedman Garcia Pharmacy",
-    year: "2023",
-    i18nKey: "pharmacy",
-    stack: ["Laravel", "Angular", "MySQL"],
-    image: "/img/portfolio/pharmacy-login.png",
-    image2: "/img/portfolio/pharmacy-dashboard.png",
-    gallery: [
-      "/img/portfolio/pharmacy-login.png",
-      "/img/portfolio/pharmacy-dashboard.png",
-      "/img/portfolio/pharmacy-invoice.png",
-      "/img/portfolio/pharmacy-products.png",
-      "/img/portfolio/pharmacy-reports.png",
-    ],
-    mobileGallery: [
-      "/img/portfolio/pharmacy-m-dashboard.png",
-      "/img/portfolio/pharmacy-m-products.png",
-      "/img/portfolio/pharmacy-m-invoice.png",
-    ],
-    type: "web",
-    mode: "desktop",
-    url: null,
     featured: false,
   },
 ];

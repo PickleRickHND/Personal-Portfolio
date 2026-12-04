@@ -92,6 +92,8 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 - [x] F13 — CV contact links, project chronology, English terminology and observability taxonomy
 - [x] F14 — Private role-targeted CV variants for Full-Stack, QA Automation and Mobile (ES/EN)
 - [x] F15 — Seven projects (Spotify removed), verifiable-only claims, Folium/El Arca galleries recaptured from production
+- [x] F16 — CV sync (2026-12-04): SIAC and Delikatessen added, PrintShop 504 and Pharmacy removed, profile copy and toolkit updated (Codex, AWS, Docker, Terraform, Drizzle)
+- [x] F17 — Experience & education section (Decorilla, Freelance, UNITEC, UJCV, Codecademy), project copy refreshed with the humanizer skill (no em dashes, Folium 47 articles/language, Prizio as a finished project) and tablet fix for the featured phone duo
 
 ## Quality Gates
 
@@ -143,10 +145,22 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 - **General public, variants private** — the portfolio exposes only the general ES/EN
   resumes. Full-Stack, QA Automation and Mobile variants are generated for direct job
   applications and stored outside the repository in the user's Downloads folder.
-- **Published work only** — SIAC stays out of the portfolio and CV until its public
-  launch. It is not added merely because the repository or production modules exist.
+- **SIAC added (2026-12-04)** — the user asked to feature it after reactivating
+  sistema-siac.com. Its internal screens are captured from the LOCAL environment
+  (Supabase in Docker + demo seed), never from production; captions say "demo data".
+- **Canonical domain (2026-12-04)** — `DEFAULT_URL` in `src/lib/site.ts` is
+  `https://douglashedman.vercel.app`, the public URL linked from the CV. It used to be
+  `douglashedman.com`, which is not registered, so canonical, hreflang, sitemap and robots
+  pointed Google to a dead domain. Guarded by an E2E test.
+- **Experience & education section (2026-12-04)** — ids live in `portfolio.experience` /
+  `portfolio.education`; all copy in `messages.*.experience.items.<id>`. Rendered with
+  `TimelineRow` between About and Work, and linked from the nav.
+- **Phone duo at tablet widths** — between 768 and 1279 px the featured column is ~260 px,
+  so `PhoneMockupDuo` uses compact 150 px phones; the wide desktop positions start at `xl`.
+- **PrintShop 504 and Pharmacy removed (2026-12-04)** — by the user's choice, to match
+  the CV. Their case studies, messages and images were deleted.
 - **Spotify removed (2026-09-26)** — the weakest project of the set; its case study,
-  messages and images were deleted. Pharmacy stays by the user's choice.
+  messages and images were deleted.
 - **Verifiable claims only** — every number on the site must come from
   something checkable in the project repo (test counts, articles, services, languages).
   Business metrics without evidence (orders/month, inventory accuracy, uptime, staff,
@@ -154,7 +168,8 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 - **Gallery captures from production** — `scripts/project-capture.mjs` shoots desktop
   16:10 (1440×900) and mobile 9:19 (390×823 @2x) straight into `public/img/portfolio/`,
   pre-seeding a *declined* cookie consent (no banner, no analytics hits) and hiding
-  floating widgets.
+  floating widgets. `siac-app` logs in to SIAC's local dev server with a demo user
+  (credentials only from env vars) and removes the Next.js dev indicator.
 
 ## Technical Notes
 

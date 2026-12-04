@@ -54,13 +54,13 @@ El portfolio no funciona como una galería genérica. Cada proyecto tiene una ru
 
 ## Proyectos presentados
 
+- SIAC
+- Delikatessen Honduras
 - Prizio
-- PrintShop 504
-- Sistema Digestivo Equino 3D
 - PetLab HN
 - Folium Labs
+- Sistema Digestivo Equino 3D
 - El Arca Honduras
-- Hedman-Garcia Pharmacy
 
 La configuración canónica vive en `src/lib/portfolio-data.ts`; el copy localizado se mantiene sincronizado en `messages/en.json` y `messages/es.json`.
 

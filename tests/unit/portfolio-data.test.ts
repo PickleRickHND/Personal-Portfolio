@@ -43,9 +43,13 @@ describe("portfolio data", () => {
   it("keeps lookup and sequential navigation aligned with display order", () => {
     expect(getProject("prizio")?.name).toBe("Prizio");
     expect(getProject("missing")).toBeUndefined();
-    expect(getNextProject("prizio")?.slug).toBe("printshop");
-    expect(getNextProject("arca")?.slug).toBe("pharmacy");
-    expect(getNextProject("pharmacy")).toBeNull();
+    expect(getNextProject("siac")?.slug).toBe("delikatessen");
+    expect(getNextProject("delikatessen")?.slug).toBe("prizio");
+    expect(getNextProject("equine")?.slug).toBe("arca");
+    expect(getNextProject("arca")).toBeNull();
+    // Proyectos retirados del portafolio
+    expect(getProject("printshop")).toBeUndefined();
+    expect(getProject("pharmacy")).toBeUndefined();
     expect(getNextProject("missing")).toBeNull();
   });
 
@@ -80,6 +84,29 @@ describe("portfolio data", () => {
 
     expect(getProject("spotify")).toBeUndefined();
     expect(getProject("folium")?.url).toBe("folium-labs.com");
+    expect(getProject("siac")?.url).toBe("sistema-siac.com");
+    expect(getProject("delikatessen")?.url).toBe("delikatessenhn.com");
+    expect(portfolio.stack.AI).toEqual(["Claude Code", "Codex", "Cursor"]);
+  });
+
+  it("defines every experience and education entry in both locales", () => {
+    const en = JSON.parse(readFileSync(resolve("messages/en.json"), "utf8"));
+    const es = JSON.parse(readFileSync(resolve("messages/es.json"), "utf8"));
+    const ids = [...portfolio.experience, ...portfolio.education];
+
+    expect(portfolio.experience).toEqual(["decorilla", "freelance"]);
+    expect(portfolio.education).toContain("unitec");
+    for (const id of ids) {
+      for (const messages of [en, es]) {
+        const item = messages.experience.items[id];
+        expect(item).toBeDefined();
+        expect(item.period).toMatch(/\d{4}/);
+        expect(item.role.length).toBeGreaterThan(0);
+        expect(item.org.length).toBeGreaterThan(0);
+      }
+    }
+    expect(es.experience.items.decorilla.period).toBe("Ago 2022 - Dic 2026");
+    expect(en.experience.items.freelance.period).toBe("Feb 2026 - Present");
   });
 
   it("does not reintroduce stale project claims in either locale", () => {
@@ -90,8 +117,12 @@ describe("portfolio data", () => {
     expect(es.hero.tagline).toContain("más de cuatro años");
     expect(en.projects.equine.outcomes.a.n).toBe("7");
     expect(es.projects.equine.outcomes.a.n).toBe("7");
-    expect(en.projects.printshop.outcomes.a.n).toBe("707");
-    expect(es.projects.printshop.outcomes.a.n).toBe("707");
+    expect(en.projects.siac.outcomes.a.n).toBe("22");
+    expect(es.projects.siac.outcomes.a.n).toBe("22");
+    expect(en.projects.delikatessen.outcomes.a.n).toBe("500+");
+    expect(es.projects.delikatessen.outcomes.a.n).toBe("500+");
+    expect(en.projects.printshop).toBeUndefined();
+    expect(es.projects.pharmacy).toBeUndefined();
     expect(en.projects.spotify).toBeUndefined();
     expect(es.projects.spotify).toBeUndefined();
 
@@ -111,6 +142,10 @@ describe("portfolio data", () => {
       expect(serialized).not.toContain("first Flutter app");
       expect(serialized).not.toContain("primera app Flutter");
       expect(serialized).not.toContain("foliumlabs.com");
+      expect(serialized).not.toContain("Gemini");
+      // Textos humanizados: sin rayas (—) y sin Prizio "en reactivación"
+      expect(serialized).not.toContain("—");
+      expect(serialized.toLowerCase()).not.toContain("reactiv");
     }
   });
 });

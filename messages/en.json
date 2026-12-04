@@ -3,7 +3,7 @@
     "brand": "Douglas Hedman",
     "home": {
       "title": "Douglas Hedman · Full-Stack Developer",
-      "description": "Full-Stack Developer based in Tegucigalpa. Production web & mobile apps with Next.js, React, and Flutter."
+      "description": "Full-Stack Developer based in Tegucigalpa. Production web & mobile apps with Next.js, Laravel, Supabase, and Flutter."
     }
   },
   "brand": {
@@ -14,6 +14,7 @@
     "index": "Index",
     "work": "Work",
     "about": "About",
+    "experience": "Experience",
     "stack": "Stack",
     "contact": "Contact",
     "resume": "Resume",
@@ -31,7 +32,7 @@
     "titleSecond": "Hedman.",
     "cells": {
       "currentlyLabel": "Currently",
-      "currentlyValue": "I develop and deploy production-grade web and mobile applications, from e-commerce platforms to internal tools. Available for senior roles on a remote basis.",
+      "currentlyValue": "I build websites, online stores, and business systems as a freelancer, after more than four years working remotely for a US company. Available for senior roles on a remote basis.",
       "stackLabel": "Stack",
       "stackValue": "TypeScript · PHP · Dart · Python\nNext.js · React · Laravel · Flutter",
       "focusLabel": "Focus",
@@ -49,9 +50,55 @@
     "headlineEm": "Mobile",
     "headlineTail": ".",
     "portraitCaption": "Tegucigalpa, 2026",
-    "lead": "More than four years building software that actually reaches production. Mobile apps with Flutter, web apps with Next.js, and the work of tying them together.",
-    "p1": "I'm from Honduras. Trained as a Systems Engineer, working as a Full-Stack Developer. I build mobile apps with Flutter and web apps with Next.js, React, and TypeScript. I test each product with the tools that fit its stack —from Cypress and Playwright to Vitest, Pest, Jest, and Flutter Test— because I'd rather catch problems before the user does.",
-    "p2": "I studied Systems Engineering at José Cecilio del Valle University and hold certifications in Full-Stack Development and Computer Science. Day-to-day, I work with Claude Code, Cursor, and Gemini: they help me move faster, but the architecture calls are mine."
+    "lead": "More than four years building software that reaches production: an accounting SaaS, online stores, corporate websites, and Flutter mobile apps.",
+    "p1": "I'm from Honduras. I spent more than four years working remotely for Decorilla, a US interior design company, where I maintained 300+ automated Playwright tests for its e-commerce platform. Today I freelance with Next.js, Laravel, and Supabase, and every project ships with unit, integration, and E2E tests in CI, because I'd rather catch problems before the user does.",
+    "p2": "I studied Systems Engineering at José Cecilio del Valle University, hold certifications in Full-Stack Development and Computer Science, and I'm pursuing a Master's in Cybersecurity at UNITEC. I work with Claude Code and Cursor: they help me move faster, but the architecture calls are mine."
+  },
+  "experience": {
+    "index": "",
+    "kicker": "Experience / Education",
+    "headlineA": "Experience",
+    "headlineEm": "& education",
+    "headlineTail": ".",
+    "experienceLabel": "Work experience",
+    "educationLabel": "Education",
+    "items": {
+      "decorilla": {
+        "period": "Aug 2022 - Dec 2026",
+        "role": "Systems Engineer · QA Automation · Full-Stack",
+        "org": "Decorilla Interior Designs",
+        "location": "USA · Remote",
+        "summary": "Maintained 300+ Playwright regression and E2E tests for the company's e-commerce platform, used Claude Code and Cursor to generate test cases, and did full-stack work in JavaScript and PHP/Yii, including SQL query optimization and REST APIs."
+      },
+      "freelance": {
+        "period": "Feb 2026 - Present",
+        "role": "Full-Stack Developer",
+        "org": "Freelance",
+        "location": "Tegucigalpa · Remote",
+        "summary": "Corporate websites, online stores, and admin systems with Next.js, Laravel, and Supabase, deployed on Vercel and AWS. I migrate sites built on Wix and WordPress/WooCommerce to custom code, with technical SEO and CI tests."
+      },
+      "unitec": {
+        "period": "Jul 2026 - Present",
+        "role": "Master's in Cybersecurity",
+        "org": "Universidad Tecnológica Centroamericana (UNITEC)",
+        "location": "Tegucigalpa · In progress",
+        "summary": "Coursework in cybersecurity risk management, cyber defense systems, systems architecture, and networking."
+      },
+      "ujcv": {
+        "period": "Sep 2017 - May 2024",
+        "role": "Systems Engineering",
+        "org": "Universidad José Cecilio del Valle",
+        "location": "Tegucigalpa",
+        "summary": ""
+      },
+      "codecademy": {
+        "period": "Aug 2023 - Dec 2025",
+        "role": "Full-Stack Engineering and Computer Science certifications",
+        "org": "Codecademy",
+        "location": "Online",
+        "summary": ""
+      }
+    }
   },
   "stats": {
     "projectsBuilt": "Projects built end to end",
@@ -64,7 +111,7 @@
     "kicker": "Selected Work",
     "headlineA": "Seven projects,",
     "headlineB": "four years.",
-    "count": "Seven selected productions · 2023–2026",
+    "count": "Seven selected productions · 2024–2026",
     "filterMobile": "Mobile",
     "filterCommerce": "Commerce",
     "filterInternal": "Internal Tools",
@@ -84,7 +131,7 @@
       "kind": "Web · E-commerce",
       "tagline": "An e-commerce with cash on delivery and a complete management panel, for a Honduran pet store.",
       "short": "E-commerce and inventory management for a pet store.",
-      "description": "Online store and admin panel for a pet-products business in Honduras — catalog, cart, cash-on-delivery checkout, and inventory with a kardex. TALL stack (Laravel · Livewire · Filament), bilingual ES/EN.",
+      "description": "Online store and admin panel for a pet-products business in Honduras: catalog, cart, cash-on-delivery checkout, and inventory with a kardex. TALL stack (Laravel · Livewire · Filament), bilingual ES/EN.",
       "problem": {
         "kicker": "The Problem",
         "headlineA": "Sell online",
@@ -94,9 +141,9 @@
         "headlineTail": "."
       },
       "body": [
-        "PetLab HN is the online store of a nationwide pet-products business in Honduras. The challenge wasn't just selling online: it was running a real business — catalog, inventory, supplier purchasing and orders — from a single system, priced in lempiras with cash on delivery.",
+        "PetLab HN is the online store of a nationwide pet-products business in Honduras. Besides selling online, the business needed to run its catalog, inventory, supplier purchasing, and orders from a single system, priced in lempiras with cash on delivery.",
         "I built the storefront on the TALL stack (Tailwind, Alpine, Laravel, Livewire): a filterable catalog, a cart that validates stock when the order is confirmed, checkout with address and map location (Leaflet), customer accounts, reviews and a wishlist. Behind it, a full Filament admin runs inventory with a kardex, purchasing, orders, promotions and reports. Everything is bilingual ES/EN and operates with exact monetary precision in lempiras.",
-        "A single codebase covers both the customer-facing store and internal operations — backed by 359 Pest tests and 47 Playwright scenarios."
+        "A single codebase covers both the store and internal operations, with 359 Pest tests and 47 Playwright scenarios."
       ],
       "outcomes": {
         "kicker": "Outcomes",
@@ -127,7 +174,7 @@
       "kind": "Web · 3D / Education",
       "tagline": "An interactive 3D atlas of the equine digestive system, built for veterinary students.",
       "short": "Interactive 3D atlas of the horse's digestive system.",
-      "description": "An interactive 3D model of the equine digestive system — seven labeled organs, click-to-focus, and detailed anatomical notes. Built for a veterinary library.",
+      "description": "An interactive 3D model of the equine digestive system, with seven labeled organs, click-to-focus, and detailed anatomical notes. Built for a veterinary library.",
       "problem": {
         "kicker": "The Problem",
         "headlineA": "Anatomy is",
@@ -137,9 +184,9 @@
         "headlineTail": " page."
       },
       "body": [
-        "The equine digestive system is unusual — a small stomach, an enormous cecum and colon where fiber ferments. Textbook diagrams flatten all of that into static cross-sections that are hard to read in space.",
-        "This atlas puts the whole tract in the browser as a real-time 3D model. A semi-transparent horse silhouette gives anatomical context; the seven organs are color-coded and selectable — by clicking the model directly or picking from the side panel — with names in Spanish and English plus detailed descriptions.",
-        "I modeled and labeled the organs in Blender, exported an optimized .glb, and rendered it with React Three Fiber and Three.js. The result runs smoothly on desktop and tablet — a study tool a veterinary student can actually rotate, zoom and explore."
+        "The equine digestive system is unusual: a small stomach and an enormous cecum and colon where fiber ferments. Textbook diagrams flatten all of that into static cross-sections that are hard to read in space.",
+        "This atlas puts the whole tract in the browser as a real-time 3D model. A semi-transparent horse silhouette gives anatomical context, and the seven organs are color-coded and selectable by clicking the model or picking them from the side panel, with names in Spanish and English plus detailed descriptions.",
+        "I modeled and labeled the organs in Blender, exported an optimized .glb, and rendered it with React Three Fiber and Three.js. It runs smoothly on desktop and tablet, and a veterinary student can rotate, zoom, and explore it."
       ],
       "outcomes": {
         "kicker": "Outcomes",
@@ -167,7 +214,7 @@
       "kind": "Mobile · Flutter",
       "tagline": "Price comparison for Honduran supermarkets · six chains on one screen, built in Flutter for iOS and Android.",
       "short": "Price comparison for Honduran supermarkets.",
-      "description": "Cross-platform price comparison app. Scan barcodes, compare prices across chains, set alerts, and build smart shopping lists.",
+      "description": "Cross-platform price comparison app: barcode scanning, price comparison across chains, price alerts, and smart shopping lists.",
       "problem": {
         "kicker": "The Problem",
         "headlineA": "Grocery prices",
@@ -178,13 +225,13 @@
       },
       "body": [
         "Honduran supermarket chains don't publish comparable prices, so the same product can cost noticeably different amounts from one store to the next, and shoppers have no practical way to know before they go.",
-        "Prizio closes that gap. An automated scraping pipeline collects prices from six chains (La Colonia, Walmart, Más x Menos, Paiz, Diprova and PriceSmart); scan a barcode in-store or search from home, and every price shows up on the same screen. Price alerts, price trends and smart shopping lists round it out.",
-        "Built for iOS and Android and currently being reactivated. Firebase maintains synchronization and 54 active Cloud Functions, Sentry captures errors, and 3,389 verified tests cover the Flutter app, FastAPI backend, and Functions."
+        "An automated scraping pipeline collected prices from six chains (La Colonia, Walmart, Más x Menos, Paiz, Diprova, and PriceSmart). Users scanned a barcode in-store or searched from home and saw every price on the same screen, with alerts, price trends, and smart shopping lists.",
+        "I built it for iOS and Android between October 2025 and August 2026. Firebase handled sync with 54 Cloud Functions, Sentry captured errors, and 3,389 verified tests covered the Flutter app, the FastAPI backend, and the Functions."
       ],
       "outcomes": {
         "kicker": "Outcomes",
         "a": { "n": "3,389", "l": "Verified tests" },
-        "b": { "n": "54", "l": "Active Cloud Functions" },
+        "b": { "n": "54", "l": "Cloud Functions" },
         "c": { "n": "6", "l": "Integrated chains" }
       },
       "captions": ["Home", "Search", "Lists", "Stores"]
@@ -193,9 +240,9 @@
       "role": "Full-Stack Developer",
       "platform": "Web · Next.js 16",
       "kind": "Web · Next.js 16",
-      "tagline": "Academic services platform for Honduran students · a bilingual SEO blog with 40 articles and a 27-service catalog.",
+      "tagline": "Academic services platform for Honduran students · a bilingual SEO blog with 47 articles per language and a 27-service catalog.",
       "short": "Academic services platform with SEO-first content.",
-      "description": "Academic services platform with a bilingual MDX blog (40 articles in Spanish and English), a 27-service catalog, and WhatsApp and email contact flows.",
+      "description": "Academic services platform with a bilingual MDX blog (47 articles in Spanish and 47 in English), a 27-service catalog, and WhatsApp and email contact flows.",
       "problem": {
         "kicker": "The Problem",
         "headlineA": "Academic help",
@@ -205,53 +252,53 @@
         "headlineTail": "."
       },
       "body": [
-        "Folium Labs offers tutoring, research methodology, data analysis and academic editing to university students in Honduras. The site has to explain every service clearly enough that a student can decide before writing in, and rank for the questions those students actually search.",
-        "I built it on Next.js 16 with a typed catalog of 27 services, a bilingual MDX blog (40 articles in Spanish and English on thesis writing, APA and research methods), pages for each university, and contact flows through WhatsApp and Resend email.",
-        "Content, pricing and the catalog compile at build time, with no CMS. Consent-aware analytics, schema.org structured data, and 488 unit tests plus Playwright end-to-end flows keep it stable as it grows."
+        "Folium Labs offers tutoring, research methodology, data analysis, and academic editing to university students in Honduras. The site explains every service clearly enough for a student to decide before writing in, and aims to rank for the questions those students search for.",
+        "I built it on Next.js 16 with a typed catalog of 27 services, a bilingual MDX blog (47 articles per language on thesis writing, APA, and research methods), pages for each university, and contact through WhatsApp and Resend email.",
+        "Content, pricing, and the catalog compile at build time, with no CMS. It has consent-aware analytics, schema.org structured data, 500+ unit tests, and Playwright end-to-end flows."
       ],
       "outcomes": {
         "kicker": "Outcomes",
-        "a": { "n": "40", "l": "Articles · ES + EN" },
+        "a": { "n": "47", "l": "Articles per language" },
         "b": { "n": "27", "l": "Services catalogued" },
-        "c": { "n": "488", "l": "Unit tests" }
+        "c": { "n": "500+", "l": "Unit tests" }
       },
       "captions": ["Home", "Services", "Article"]
     },
-    "printshop": {
+    "siac": {
       "role": "Full-Stack Developer",
-      "platform": "Web · Next.js",
-      "kind": "Web · Commerce",
-      "tagline": "E-commerce and back office for a Honduran sublimation business · storefront, admin, invoicing and inventory.",
-      "short": "E-commerce with admin dashboard and invoicing.",
-      "description": "E-commerce platform with admin dashboard, React-PDF invoicing, Zustand-powered state, and end-to-end inventory management.",
+      "platform": "Web · Next.js + Supabase",
+      "kind": "Web · B2B SaaS",
+      "tagline": "Multi-company accounting system for Honduran businesses · SAR-compliant invoicing, bookkeeping, reports, and subscription plans.",
+      "short": "Multi-company accounting SaaS with SAR-compliant invoicing.",
+      "description": "B2B accounting SaaS for Honduran companies: several companies per organization, chart of accounts, invoicing with CAI and ISV, financial statements, SAR tax reports, payroll, and inventory.",
       "problem": {
         "kicker": "The Problem",
-        "headlineA": "A sublimation business",
-        "headlineB": "needed to sell",
-        "headlineC": "and manage from",
-        "headlineEm": "one place",
+        "headlineA": "A company's",
+        "headlineB": "accounting",
+        "headlineC": "lived in",
+        "headlineEm": "Excel",
         "headlineTail": "."
       },
       "body": [
-        "PrintShop 504 sells custom sublimation products in Honduras: t-shirts, bags, mugs and custom designs. The business needed an online store customers could order from and, behind it, a single place to run products, orders, customers, suppliers and invoicing.",
-        "I designed and built the platform on Next.js with Supabase handling auth, data and storage. The public storefront covers catalog, cart and checkout; the admin dashboard adds role-based access, PDF invoices with React-PDF, inventory with low-stock alerts, promotions, shipping, suppliers, Excel reports and an activity log.",
-        "Built solo. 707 Vitest unit tests and 330+ Playwright end-to-end tests cover checkout, permissions and every admin module."
+        "Many Honduran companies invoice in one system and keep their books in Excel spreadsheets. SIAC brings it all into one place: each organization manages one or more companies, each with its own tax ID (RTN), chart of accounts, branches, and CAI invoice ranges authorized by the SAR, Honduras' tax authority.",
+        "I built it with Next.js 16, TypeScript, Supabase (PostgreSQL with row-level security), Drizzle, and Sentry. It has 22 modules: invoicing with credit and debit notes, automatic journal entries, financial statements, SAR sales and purchase ledgers, banking, inventory, point of sale, and payroll.",
+        "Because it handles tax data, security and testing come first: TOTP-based MFA, custom roles, an audit log, and more than 750 test files covering unit, integration (against PostgreSQL), and Playwright E2E tests."
       ],
       "outcomes": {
         "kicker": "Outcomes",
-        "a": { "n": "707", "l": "Vitest unit tests" },
-        "b": { "n": "330+", "l": "Playwright E2E tests" },
-        "c": { "n": "RBAC", "l": "Role-based admin" }
+        "a": { "n": "22", "l": "System modules" },
+        "b": { "n": "750+", "l": "Test files" },
+        "c": { "n": "SAR", "l": "CAI & ISV invoicing" }
       },
-      "captions": ["Storefront", "Admin", "Invoice", "Inventory"]
+      "captions": ["Home · public site", "Invoices · list with payment terms and status (demo data)", "Invoice · payment status and tax details (demo data)", "Reports · financial statements and SAR ledgers"]
     },
     "arca": {
       "role": "Full-Stack Developer",
       "platform": "Web · Next.js",
       "kind": "Web · Non-profit",
       "tagline": "Five-language site for a non-profit · blog, gallery, programs and donations.",
-      "short": "5-language non-profit website.",
-      "description": "Non-profit website with blog, gallery, program pages, donation details, and full localization across Spanish, English, French, Portuguese, and German.",
+      "short": "Five-language website for a non-profit.",
+      "description": "Non-profit website with a blog, gallery, program pages, donation details, and full translation into Spanish, English, French, Portuguese, and German.",
       "problem": {
         "kicker": "The Problem",
         "headlineA": "A non-profit",
@@ -273,33 +320,33 @@
       },
       "captions": ["Home", "Programs", "Gallery"]
     },
-    "pharmacy": {
-      "role": "Solo Full-Stack Developer",
-      "platform": "Web · Laravel + Angular",
-      "kind": "Web · Internal Tool",
-      "tagline": "Internal pharmacy system · rebuilt as a Laravel API and an Angular SPA.",
-      "short": "Inventory, invoicing, register & reports.",
-      "description": "Internal pharmacy operations system — inventory with low-stock and expiry alerts, invoicing with tax, register, reports and user roles. Rebuilt as a Laravel REST API and an Angular SPA.",
+    "delikatessen": {
+      "role": "Full-Stack Developer",
+      "platform": "Web · Next.js 16",
+      "kind": "Web · Corporate site",
+      "tagline": "Corporate website and catalog for a Honduran butcher shop with 50+ years in business · cuts, store, recipes, and WhatsApp orders.",
+      "short": "Corporate website and catalog with WhatsApp ordering.",
+      "description": "Website and catalog for Delikatessen Honduras, selling meat since 1969: premium cuts, a store with 500+ products, a wholesale section, recipes with PDF and videos, and orders through WhatsApp.",
       "problem": {
         "kicker": "The Problem",
-        "headlineA": "A family pharmacy",
-        "headlineB": "needed one system",
-        "headlineC": "for stock and",
-        "headlineEm": "invoicing",
+        "headlineA": "A catalog",
+        "headlineB": "that turns",
+        "headlineC": "visits into orders on",
+        "headlineEm": "WhatsApp",
         "headlineTail": "."
       },
       "body": [
-        "Hedman Garcia Pharmacy needed one system for the whole counter: products with stock and expiry dates, invoicing with Honduran sales tax (ISV), the register and reports, with each staff member seeing only what their role allows.",
-        "I built it end to end: role-based authentication, invoicing with ISV, stock adjusted on every sale, low-stock and near-expiry alerts, register management and operational reports. It was my first production system, back in 2023.",
-        "I later rebuilt it as a Laravel REST API (Sanctum, Spatie permissions) and an Angular SPA on MySQL, backed by 222 Pest tests and Playwright end-to-end flows for invoicing."
+        "Delikatessen has sold beef, pork, and lamb in Tegucigalpa since 1969. The site presents its offer for homes and businesses and sends every inquiry to WhatsApp, with no payment gateway and no database.",
+        "I built it with Next.js 16, React 19, TypeScript, and Tailwind 4, using typed content and static pages: premium cuts, a store with 500+ products in 6 categories, a wholesale section, and a cookbook of 27 recipes downloadable as PDF with React-PDF.",
+        "The contact form sends email through Resend, a Vercel cron job keeps the YouTube videos fresh, and technical SEO uses JSON-LD structured data. More than 200 unit tests and 70+ Playwright E2E scenarios cover the main flows."
       ],
       "outcomes": {
         "kicker": "Outcomes",
-        "a": { "n": "222", "l": "Pest tests" },
-        "b": { "n": "RBAC", "l": "Spatie roles & permissions" },
-        "c": { "n": "ISV", "l": "Invoicing with sales tax" }
+        "a": { "n": "500+", "l": "Products in catalog" },
+        "b": { "n": "27", "l": "Recipes downloadable as PDF" },
+        "c": { "n": "300+", "l": "Unit and E2E tests" }
       },
-      "captions": ["Login · branded sign-in", "Dashboard · KPIs and inventory alerts", "Invoice · detail with tax (ISV)", "Products · catalog with stock and expiry", "Reports · sales by payment method"]
+      "captions": ["Home · hero and search", "Premium cuts", "Recipes and videos", "Wholesale"]
     }
   },
   "project": {

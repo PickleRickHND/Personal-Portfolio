@@ -9,6 +9,7 @@ import { SectionHead } from "@/components/section-head";
 import { StatGrid } from "@/components/stat";
 import { Featured } from "@/components/featured";
 import { ProjectRow } from "@/components/project-row";
+import { TimelineRow } from "@/components/timeline-row";
 import { HeroTitle } from "@/components/hero-title";
 import { HeroCell } from "@/components/hero-cell";
 import { FilterPill } from "@/components/filter-pill";
@@ -150,6 +151,64 @@ export default async function LandingPage({
 
             <Reveal className="mt-12 md:mt-14" delay={0.15}>
               <StatGrid items={statsValues} />
+            </Reveal>
+          </Container>
+        </section>
+
+        {/* Experiencia y educación */}
+        <section
+          id="experience"
+          className="scroll-mt-24 border-t border-[var(--color-rule)] py-20 md:py-32"
+        >
+          <Container>
+            <Reveal>
+              <SectionHead
+                index={t("experience.index")}
+                kicker={t("experience.kicker")}
+              >
+                {t("experience.headlineA")}
+                <br />
+                <em className="italic text-bone-muted">
+                  {t("experience.headlineEm")}
+                </em>
+                {t("experience.headlineTail")}
+              </SectionHead>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <span className="text-eyebrow">
+                {t("experience.experienceLabel")}
+              </span>
+              <div className="mt-6 border-t border-[var(--color-rule)]">
+                {portfolio.experience.map((id) => (
+                  <TimelineRow
+                    key={id}
+                    period={t(`experience.items.${id}.period`)}
+                    title={t(`experience.items.${id}.role`)}
+                    org={t(`experience.items.${id}.org`)}
+                    location={t(`experience.items.${id}.location`)}
+                    summary={t(`experience.items.${id}.summary`)}
+                  />
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal className="mt-16" delay={0.12}>
+              <span className="text-eyebrow">
+                {t("experience.educationLabel")}
+              </span>
+              <div className="mt-6 border-t border-[var(--color-rule)]">
+                {portfolio.education.map((id) => (
+                  <TimelineRow
+                    key={id}
+                    period={t(`experience.items.${id}.period`)}
+                    title={t(`experience.items.${id}.role`)}
+                    org={t(`experience.items.${id}.org`)}
+                    location={t(`experience.items.${id}.location`)}
+                    summary={t(`experience.items.${id}.summary`)}
+                  />
+                ))}
+              </div>
             </Reveal>
           </Container>
         </section>

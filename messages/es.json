@@ -3,7 +3,7 @@
     "brand": "Douglas Hedman",
     "home": {
       "title": "Douglas Hedman · Desarrollador Full-Stack",
-      "description": "Desarrollador Full-Stack basado en Tegucigalpa. Apps web y móviles en producción con Next.js, React y Flutter."
+      "description": "Desarrollador Full-Stack basado en Tegucigalpa. Apps web y móviles en producción con Next.js, Laravel, Supabase y Flutter."
     }
   },
   "brand": {
@@ -14,6 +14,7 @@
     "index": "Índice",
     "work": "Trabajo",
     "about": "Perfil",
+    "experience": "Experiencia",
     "stack": "Stack",
     "contact": "Contacto",
     "resume": "CV",
@@ -31,7 +32,7 @@
     "titleSecond": "Hedman.",
     "cells": {
       "currentlyLabel": "Actualmente",
-      "currentlyValue": "Desarrollo y despliego aplicaciones web y móviles en producción, desde plataformas de e-commerce hasta herramientas internas. Disponible para posiciones senior en modalidad remota.",
+      "currentlyValue": "Desarrollo sitios, tiendas en línea y sistemas administrativos como freelance, después de más de cuatro años en remoto para una empresa de Estados Unidos. Disponible para posiciones senior en modalidad remota.",
       "stackLabel": "Stack",
       "stackValue": "TypeScript · PHP · Dart · Python\nNext.js · React · Laravel · Flutter",
       "focusLabel": "Enfoque",
@@ -49,9 +50,55 @@
     "headlineEm": "Mobile",
     "headlineTail": ".",
     "portraitCaption": "Tegucigalpa, 2026",
-    "lead": "Llevo más de cuatro años construyendo software que llega a producción. Apps móviles con Flutter, sitios web con Next.js, y el trabajo de integrarlos.",
-    "p1": "Soy hondureño. Me formé como Ingeniero de Sistemas y trabajo como Desarrollador Full-Stack. Hago apps móviles con Flutter y sitios web con Next.js, React y TypeScript. Pruebo cada producto con las herramientas adecuadas para su stack —desde Cypress y Playwright hasta Vitest, Pest, Jest y Flutter Test— porque prefiero encontrar los problemas antes de que los encuentre el usuario.",
-    "p2": "Estudié Ingeniería en Sistemas en la Universidad José Cecilio del Valle y obtuve certificaciones en desarrollo Full-Stack y Ciencias de la Computación. En el día a día trabajo con Claude Code, Cursor y Gemini: ayudan a ir más rápido, pero las decisiones de arquitectura las tomo yo."
+    "lead": "Llevo más de cuatro años construyendo software que llega a producción: un SaaS contable, tiendas en línea, sitios corporativos y apps móviles con Flutter.",
+    "p1": "Soy hondureño. Trabajé más de cuatro años en remoto para Decorilla, una empresa de diseño de interiores de Estados Unidos, donde mantuve más de 300 tests automatizados con Playwright para su e-commerce. Hoy trabajo como freelance con Next.js, Laravel y Supabase, y cada proyecto sale con pruebas unitarias, de integración y E2E en CI, porque prefiero encontrar los problemas antes que el usuario.",
+    "p2": "Estudié Ingeniería en Sistemas en la Universidad José Cecilio del Valle, tengo certificaciones en desarrollo Full-Stack y Ciencias de la Computación, y curso una Maestría en Ciberseguridad en UNITEC. Trabajo con Claude Code y Cursor: me ayudan a ir más rápido, pero las decisiones de arquitectura las tomo yo."
+  },
+  "experience": {
+    "index": "",
+    "kicker": "Experiencia y educación",
+    "headlineA": "Trayectoria",
+    "headlineEm": "y formación",
+    "headlineTail": ".",
+    "experienceLabel": "Experiencia laboral",
+    "educationLabel": "Educación",
+    "items": {
+      "decorilla": {
+        "period": "Ago 2022 - Dic 2026",
+        "role": "Ingeniero de Sistemas, QA y Desarrollo Web",
+        "org": "Decorilla Interior Designs",
+        "location": "EE. UU. · Remoto",
+        "summary": "Mantuve más de 300 tests de regresión y E2E con Playwright para su e-commerce, usé Claude Code y Cursor para generar casos de prueba e hice desarrollo full-stack en JavaScript y PHP/Yii, con optimización de consultas SQL y APIs REST."
+      },
+      "freelance": {
+        "period": "Feb 2026 - Presente",
+        "role": "Desarrollador Full-Stack",
+        "org": "Freelance",
+        "location": "Tegucigalpa · Remoto",
+        "summary": "Sitios corporativos, tiendas en línea y sistemas administrativos con Next.js, Laravel y Supabase, desplegados en Vercel y AWS. Migro sitios hechos en Wix y WordPress/WooCommerce a código propio, con SEO técnico y pruebas en CI."
+      },
+      "unitec": {
+        "period": "Jul 2026 - Presente",
+        "role": "Maestría en Ciberseguridad",
+        "org": "Universidad Tecnológica Centroamericana (UNITEC)",
+        "location": "Tegucigalpa · En curso",
+        "summary": "Cursos de gestión de riesgos de ciberseguridad, sistemas de ciberdefensa, arquitectura de sistemas y redes."
+      },
+      "ujcv": {
+        "period": "Sep 2017 - May 2024",
+        "role": "Ingeniería en Sistemas",
+        "org": "Universidad José Cecilio del Valle",
+        "location": "Tegucigalpa",
+        "summary": ""
+      },
+      "codecademy": {
+        "period": "Ago 2023 - Dic 2025",
+        "role": "Certificaciones en Full-Stack Engineering y Computer Science",
+        "org": "Codecademy",
+        "location": "En línea",
+        "summary": ""
+      }
+    }
   },
   "stats": {
     "projectsBuilt": "Proyectos construidos de punta a punta",
@@ -64,7 +111,7 @@
     "kicker": "Trabajo seleccionado",
     "headlineA": "Siete proyectos,",
     "headlineB": "cuatro años.",
-    "count": "Siete producciones seleccionadas · 2023–2026",
+    "count": "Siete producciones seleccionadas · 2024–2026",
     "filterMobile": "Móvil",
     "filterCommerce": "Comercio",
     "filterInternal": "Herramientas internas",
@@ -84,7 +131,7 @@
       "kind": "Web · E-commerce",
       "tagline": "Un e-commerce con pago contra entrega y un panel de gestión completo, para una tienda de mascotas hondureña.",
       "short": "E-commerce y gestión de inventario para una tienda de mascotas.",
-      "description": "Tienda online y panel administrativo para una empresa de productos para mascotas en Honduras — catálogo, carrito, checkout con pago contra entrega e inventario con kardex. Stack TALL (Laravel · Livewire · Filament), bilingüe ES/EN.",
+      "description": "Tienda en línea y panel administrativo para una empresa de productos para mascotas en Honduras: catálogo, carrito, checkout con pago contra entrega e inventario con kardex. Stack TALL (Laravel · Livewire · Filament), bilingüe ES/EN.",
       "problem": {
         "kicker": "El problema",
         "headlineA": "Vender en línea",
@@ -94,9 +141,9 @@
         "headlineTail": "."
       },
       "body": [
-        "PetLab HN es la tienda online de una empresa de productos para mascotas con alcance nacional en Honduras. El reto no era solo vender en línea: era operar un negocio real — catálogo, inventario, compras a proveedores y pedidos — desde un solo sistema, con precios en lempiras y pago contra entrega.",
+        "PetLab HN es la tienda en línea de una empresa de productos para mascotas con alcance nacional en Honduras. Además de vender en línea, el negocio necesitaba manejar catálogo, inventario, compras a proveedores y pedidos desde un solo sistema, con precios en lempiras y pago contra entrega.",
         "Construí el storefront con el stack TALL (Tailwind, Alpine, Laravel, Livewire): catálogo filtrable, carrito que valida existencias al confirmar el pedido, checkout con dirección y ubicación en mapa (Leaflet), cuenta de cliente, reseñas y lista de deseos. Detrás, un panel administrativo completo en Filament gestiona inventario con kardex, compras, pedidos, promociones y reportes. Todo es bilingüe ES/EN y opera con precisión monetaria exacta en lempiras.",
-        "Una sola base de código cubre la tienda de cara al cliente y la operación interna — respaldada por 359 pruebas Pest y 47 escenarios Playwright."
+        "Una sola base de código cubre la tienda y la operación interna, con 359 pruebas en Pest y 47 escenarios en Playwright."
       ],
       "outcomes": {
         "kicker": "Resultados",
@@ -127,7 +174,7 @@
       "kind": "Web · 3D / Educación",
       "tagline": "Un atlas 3D interactivo del sistema digestivo equino, hecho para estudiantes de veterinaria.",
       "short": "Atlas 3D interactivo del sistema digestivo del caballo.",
-      "description": "Un modelo 3D interactivo del sistema digestivo equino — siete órganos identificados, clic para enfocar y notas anatómicas detalladas. Hecho para una biblioteca de medicina veterinaria.",
+      "description": "Un modelo 3D interactivo del sistema digestivo equino, con siete órganos identificados, clic para enfocar y notas anatómicas detalladas. Hecho para una biblioteca de medicina veterinaria.",
       "problem": {
         "kicker": "El problema",
         "headlineA": "La anatomía",
@@ -137,9 +184,9 @@
         "headlineTail": " plano."
       },
       "body": [
-        "El sistema digestivo del caballo es atípico — un estómago pequeño y un ciego y colon enormes donde fermenta la fibra. Los diagramas de los libros aplanan todo eso en cortes estáticos difíciles de leer en el espacio.",
-        "Este atlas pone todo el tracto en el navegador como un modelo 3D en tiempo real. Una silueta semitransparente del caballo da contexto anatómico; los siete órganos están coloreados y son seleccionables — haciendo clic directo en el modelo o eligiéndolos del panel lateral — con nombres en español e inglés y descripciones detalladas.",
-        "Modelé e identifiqué los órganos en Blender, exporté un .glb optimizado y lo rendericé con React Three Fiber y Three.js. El resultado corre fluido en escritorio y tablet — una herramienta de estudio que un estudiante de veterinaria puede rotar, hacer zoom y explorar."
+        "El sistema digestivo del caballo es atípico: tiene un estómago pequeño y un ciego y un colon enormes donde fermenta la fibra. Los diagramas de los libros lo reducen a cortes estáticos, difíciles de leer en el espacio.",
+        "Este atlas pone todo el tracto en el navegador como un modelo 3D en tiempo real. Una silueta semitransparente del caballo da el contexto anatómico, y los siete órganos tienen color propio y se seleccionan con un clic en el modelo o desde el panel lateral, con nombres en español e inglés y descripciones detalladas.",
+        "Modelé e identifiqué los órganos en Blender, exporté un .glb optimizado y lo rendericé con React Three Fiber y Three.js. Corre fluido en escritorio y tablet, y el estudiante puede rotar el modelo, acercarse y explorarlo."
       ],
       "outcomes": {
         "kicker": "Resultados",
@@ -167,7 +214,7 @@
       "kind": "Móvil · Flutter",
       "tagline": "Comparación de precios para supermercados hondureños · seis cadenas en una sola pantalla, en Flutter para iOS y Android.",
       "short": "Comparación de precios para supermercados hondureños.",
-      "description": "App cross-platform para comparar precios. Escaneá códigos de barras, compará precios entre cadenas, configurá alertas y armá listas inteligentes.",
+      "description": "App multiplataforma para comparar precios: escaneo de códigos de barras, comparación entre cadenas, alertas de precio y listas de compras inteligentes.",
       "problem": {
         "kicker": "El problema",
         "headlineA": "Los precios",
@@ -178,13 +225,13 @@
       },
       "body": [
         "Las cadenas de supermercados en Honduras no publican precios comparables: el mismo producto puede costar bastante distinto de una tienda a otra, y el comprador no tiene forma práctica de saberlo antes de ir.",
-        "Prizio cierra esa brecha. Un pipeline de scraping automatizado recopila precios de seis cadenas (La Colonia, Walmart, Más x Menos, Paiz, Diprova y PriceSmart); escaneás un código en la tienda o buscás desde casa, y todos los precios aparecen en la misma pantalla. Alertas de precio, tendencias y listas inteligentes completan la app.",
-        "Construida para iOS y Android y actualmente en reactivación. Firebase mantiene la sincronización y 54 Cloud Functions activas, Sentry captura errores y 3,389 pruebas verificadas cubren la app Flutter, el backend FastAPI y las Functions."
+        "Un pipeline de scraping automatizado recopilaba los precios de seis cadenas (La Colonia, Walmart, Más x Menos, Paiz, Diprova y PriceSmart). El usuario escaneaba un código en la tienda o buscaba desde la casa y veía todos los precios en la misma pantalla, con alertas, tendencias y listas inteligentes.",
+        "La desarrollé para iOS y Android entre octubre de 2025 y agosto de 2026. Firebase manejaba la sincronización con 54 Cloud Functions, Sentry capturaba los errores y 3,389 pruebas verificadas cubrían la app Flutter, el backend FastAPI y las Functions."
       ],
       "outcomes": {
         "kicker": "Resultados",
         "a": { "n": "3,389", "l": "Pruebas verificadas" },
-        "b": { "n": "54", "l": "Cloud Functions activas" },
+        "b": { "n": "54", "l": "Cloud Functions" },
         "c": { "n": "6", "l": "Cadenas integradas" }
       },
       "captions": ["Inicio", "Búsqueda", "Listas", "Tiendas"]
@@ -193,9 +240,9 @@
       "role": "Desarrollador Full-Stack",
       "platform": "Web · Next.js 16",
       "kind": "Web · Next.js 16",
-      "tagline": "Plataforma de servicios académicos para estudiantes hondureños · blog SEO bilingüe con 40 artículos y catálogo de 27 servicios.",
+      "tagline": "Plataforma de servicios académicos para estudiantes hondureños · blog SEO bilingüe con 47 artículos por idioma y catálogo de 27 servicios.",
       "short": "Plataforma de servicios académicos con contenido SEO-first.",
-      "description": "Plataforma académica con blog bilingüe en MDX (40 artículos en español e inglés), catálogo de 27 servicios y contacto por WhatsApp y correo.",
+      "description": "Plataforma académica con blog bilingüe en MDX (47 artículos en español y 47 en inglés), catálogo de 27 servicios y contacto por WhatsApp y correo.",
       "problem": {
         "kicker": "El problema",
         "headlineA": "La ayuda académica",
@@ -205,53 +252,53 @@
         "headlineTail": "."
       },
       "body": [
-        "Folium Labs ofrece tutoría, metodología de investigación, análisis de datos y edición académica a universitarios en Honduras. El sitio tiene que explicar cada servicio con la claridad suficiente para que el estudiante decida antes de escribir, y posicionar en las preguntas que esos estudiantes realmente buscan.",
-        "Lo construí sobre Next.js 16 con un catálogo tipado de 27 servicios, un blog bilingüe en MDX (40 artículos en español e inglés sobre tesis, APA y metodología), páginas por universidad y flujos de contacto por WhatsApp y correo con Resend.",
-        "Contenido, precios y catálogo compilan en build, sin CMS. Analítica que respeta el consentimiento, datos estructurados schema.org, 488 pruebas unitarias y flujos end-to-end con Playwright lo mantienen estable mientras crece."
+        "Folium Labs ofrece tutoría, metodología de investigación, análisis de datos y edición académica a universitarios en Honduras. El sitio explica cada servicio con suficiente claridad para que el estudiante decida antes de escribir, y busca posicionar en las preguntas que esos estudiantes hacen en Google.",
+        "Lo construí sobre Next.js 16 con un catálogo tipado de 27 servicios, un blog bilingüe en MDX (47 artículos por idioma sobre tesis, APA y metodología), páginas por universidad y contacto por WhatsApp y correo con Resend.",
+        "Contenido, precios y catálogo se compilan en el build, sin CMS. Tiene analítica que respeta el consentimiento, datos estructurados schema.org, más de 500 pruebas unitarias y flujos end-to-end con Playwright."
       ],
       "outcomes": {
         "kicker": "Resultados",
-        "a": { "n": "40", "l": "Artículos · ES + EN" },
+        "a": { "n": "47", "l": "Artículos por idioma" },
         "b": { "n": "27", "l": "Servicios catalogados" },
-        "c": { "n": "488", "l": "Pruebas unitarias" }
+        "c": { "n": "500+", "l": "Pruebas unitarias" }
       },
       "captions": ["Inicio", "Servicios", "Artículo"]
     },
-    "printshop": {
+    "siac": {
       "role": "Desarrollador Full-Stack",
-      "platform": "Web · Next.js",
-      "kind": "Web · Comercio",
-      "tagline": "E-commerce y administración para un negocio hondureño de sublimación · tienda, panel, facturación e inventario.",
-      "short": "E-commerce con panel administrativo y facturación.",
-      "description": "Plataforma de e-commerce con panel administrativo, facturación con React-PDF, estado con Zustand y manejo de inventario end-to-end.",
+      "platform": "Web · Next.js + Supabase",
+      "kind": "Web · SaaS B2B",
+      "tagline": "Sistema contable multiempresa para compañías hondureñas · facturación SAR, contabilidad, reportes y planes de suscripción.",
+      "short": "SaaS contable multiempresa con facturación conforme al SAR.",
+      "description": "SaaS B2B de contabilidad para empresas de Honduras: varias empresas por organización, plan contable, facturación con CAI e ISV, estados financieros, reportes fiscales del SAR, nómina e inventario.",
       "problem": {
         "kicker": "El problema",
-        "headlineA": "Un negocio de sublimación",
-        "headlineB": "necesitaba vender",
-        "headlineC": "y administrar desde",
-        "headlineEm": "un solo lugar",
+        "headlineA": "La contabilidad",
+        "headlineB": "de una empresa",
+        "headlineC": "vivía en",
+        "headlineEm": "Excel",
         "headlineTail": "."
       },
       "body": [
-        "PrintShop 504 vende productos de sublimación a medida en Honduras: camisetas, bolsos, tazas y diseños personalizados. El negocio necesitaba una tienda en línea donde los clientes pudieran ordenar y, detrás, un solo lugar para manejar productos, pedidos, clientes, proveedores y facturación.",
-        "Diseñé y construí la plataforma sobre Next.js con Supabase para auth, datos y almacenamiento. La tienda pública cubre catálogo, carrito y checkout; el panel administrativo suma acceso por roles, facturas PDF con React-PDF, inventario con alertas de stock bajo, promociones, envíos, proveedores, reportes en Excel y bitácora de actividad.",
-        "Construida en solitario. 707 pruebas unitarias con Vitest y más de 330 pruebas end-to-end con Playwright cubren el checkout, los permisos y cada módulo del panel."
+        "Muchas empresas hondureñas facturan en un sistema y llevan la contabilidad en hojas de Excel. SIAC junta todo en un solo lugar: cada organización administra una o varias empresas, cada una con su RTN, su plan contable, sus sucursales y sus correlativos CAI autorizados por el SAR.",
+        "Lo construí con Next.js 16, TypeScript, Supabase (PostgreSQL con seguridad a nivel de fila), Drizzle y Sentry. Tiene 22 módulos: facturación con notas de crédito y débito, asientos contables automáticos, estados financieros, libros de ventas y compras del SAR, bancos, inventario, punto de venta y nómina.",
+        "Como maneja datos fiscales, la seguridad y las pruebas van primero: MFA con TOTP, roles personalizados, bitácora de auditoría y más de 750 archivos de pruebas unitarias, de integración contra PostgreSQL y E2E con Playwright."
       ],
       "outcomes": {
         "kicker": "Resultados",
-        "a": { "n": "707", "l": "Pruebas unitarias Vitest" },
-        "b": { "n": "330+", "l": "Pruebas E2E Playwright" },
-        "c": { "n": "RBAC", "l": "Panel con roles" }
+        "a": { "n": "22", "l": "Módulos del sistema" },
+        "b": { "n": "750+", "l": "Archivos de pruebas" },
+        "c": { "n": "SAR", "l": "Facturación con CAI e ISV" }
       },
-      "captions": ["Storefront", "Admin", "Factura", "Inventario"]
+      "captions": ["Inicio · sitio público", "Facturas · lista con forma de pago y estado (datos de demostración)", "Factura · estado de cobro y datos fiscales (datos de demostración)", "Reportes · estados financieros y libros del SAR"]
     },
     "arca": {
       "role": "Desarrollador Full-Stack",
       "platform": "Web · Next.js",
       "kind": "Web · Non-profit",
       "tagline": "Sitio en cinco idiomas para una organización sin fines de lucro · blog, galería, programas y donaciones.",
-      "short": "Sitio non-profit en 5 idiomas.",
-      "description": "Sitio non-profit con blog, galería, páginas de programas, datos para donar y localización completa en español, inglés, francés, portugués y alemán.",
+      "short": "Sitio en 5 idiomas para una organización sin fines de lucro.",
+      "description": "Sitio con blog, galería, páginas de programas, datos para donar y traducción completa al español, inglés, francés, portugués y alemán.",
       "problem": {
         "kicker": "El problema",
         "headlineA": "Una organización",
@@ -273,33 +320,33 @@
       },
       "captions": ["Inicio", "Programas", "Galería"]
     },
-    "pharmacy": {
-      "role": "Desarrollador full-stack en solitario",
-      "platform": "Web · Laravel + Angular",
-      "kind": "Web · Herramienta interna",
-      "tagline": "Sistema interno de farmacia · reconstruido como una API Laravel y una SPA Angular.",
-      "short": "Inventario, facturación, caja y reportes.",
-      "description": "Sistema interno de operaciones para farmacia — inventario con alertas de stock y vencimiento, facturación con ISV, caja, reportes y roles de usuario. Reconstruido como una API REST en Laravel y una SPA en Angular.",
+    "delikatessen": {
+      "role": "Desarrollador Full-Stack",
+      "platform": "Web · Next.js 16",
+      "kind": "Web · Sitio corporativo",
+      "tagline": "Sitio corporativo y catálogo de una carnicería hondureña con más de 50 años · cortes, tienda, recetas y pedidos por WhatsApp.",
+      "short": "Sitio corporativo y catálogo con pedidos por WhatsApp.",
+      "description": "Sitio y catálogo de Delikatessen Honduras, que vende carnes desde 1969: cortes premium, tienda con más de 500 productos, sección de mayoristas, recetario con PDF y videos, y pedidos por WhatsApp.",
       "problem": {
         "kicker": "El problema",
-        "headlineA": "Una farmacia familiar",
-        "headlineB": "necesitaba un sistema",
-        "headlineC": "para stock y",
-        "headlineEm": "facturación",
+        "headlineA": "Un catálogo",
+        "headlineB": "que convierte",
+        "headlineC": "visitas en pedidos por",
+        "headlineEm": "WhatsApp",
         "headlineTail": "."
       },
       "body": [
-        "Hedman Garcia Pharmacy necesitaba un solo sistema para todo el mostrador: productos con stock y fecha de vencimiento, facturación con ISV, caja y reportes, con cada empleado viendo solo lo que su rol permite.",
-        "Lo construí de punta a punta: autenticación con roles, facturación con ISV, stock ajustado en cada venta, alertas de bajo stock y próximos a vencer, manejo de caja y reportes operativos. Fue mi primer sistema en producción, en 2023.",
-        "Después lo reconstruí como una API REST en Laravel (Sanctum, permisos con Spatie) y una SPA en Angular sobre MySQL, respaldado por 222 pruebas con Pest y flujos end-to-end de facturación con Playwright."
+        "Delikatessen vende carnes de res, cerdo y cordero en Tegucigalpa desde 1969. El sitio presenta su oferta para hogares y negocios y lleva cada consulta a WhatsApp, sin pasarela de pago ni base de datos.",
+        "Lo construí con Next.js 16, React 19, TypeScript y Tailwind 4, con contenido tipado y páginas estáticas: cortes premium, una tienda con más de 500 productos en 6 categorías, sección de mayoristas y un recetario de 27 recetas descargables en PDF con React-PDF.",
+        "El formulario de contacto envía correos con Resend, un cron de Vercel mantiene al día los videos de YouTube y el SEO técnico usa datos estructurados JSON-LD. Más de 200 pruebas unitarias y más de 70 escenarios E2E con Playwright cubren los flujos principales."
       ],
       "outcomes": {
         "kicker": "Resultados",
-        "a": { "n": "222", "l": "Pruebas Pest" },
-        "b": { "n": "RBAC", "l": "Roles y permisos (Spatie)" },
-        "c": { "n": "ISV", "l": "Facturación con impuesto" }
+        "a": { "n": "500+", "l": "Productos en catálogo" },
+        "b": { "n": "27", "l": "Recetas descargables en PDF" },
+        "c": { "n": "300+", "l": "Pruebas unitarias y E2E" }
       },
-      "captions": ["Acceso · login con branding", "Panel · KPIs y alertas de inventario", "Factura · detalle con ISV", "Productos · catálogo con stock y vencimiento", "Reportes · ventas por método de pago"]
+      "captions": ["Inicio · hero y buscador", "Cortes premium", "Recetas y videos", "Mayoristas"]
     }
   },
   "project": {

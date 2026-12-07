@@ -1,32 +1,20 @@
-# PRs semanales agrupados. Los patch/minor se mergean solos cuando los checks
-# del PR están en verde (workflows/dependabot-automerge.yml); los major quedan
-# para revisión manual. El cooldown espera 7 días desde cada release antes de
-# proponerla, como protección contra paquetes comprometidos.
+# Solo security updates, para no llenar la bandeja de correo: las version updates
+# están apagadas (open-pull-requests-limit: 0) y las dependencias se actualizan a
+# mano cuando haga falta. Cuando un aviso afecta una dependencia llega un solo PR
+# agrupado; si es patch/minor se mergea solo con los checks en verde
+# (workflows/dependabot-automerge.yml).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
-      time: '06:00'
-      timezone: America/Tegucigalpa
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 0
     groups:
-      minor-patch:
-        update-types:
-          - minor
-          - patch
-      # vitest y @vitest/* exigen la misma versión: un major por separado
-      # rompe el install por conflicto de peers.
-      vitest:
+      npm-security:
+        applies-to: security-updates
         patterns:
-          - vitest
-          - '@vitest/*'
-        update-types:
-          - major
+          - '*'
     ignore:
       # TypeScript 7 queda diferido: typescript-eslint solo acepta typescript
       # <6.1 (typescript-eslint#10940). Quitar cuando lo soporte.

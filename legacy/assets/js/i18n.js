@@ -81,7 +81,6 @@
       // Portfolio Cards
       "portfolio.prizio.desc": "Price comparison mobile app for Honduras",
       "portfolio.pharmacy.desc": "Inventory, billing & user management system with auth and email recovery",
-      "portfolio.spotify.desc": "Search songs, generate playlists by mood, and export directly to your Spotify account",
 
       // Prizio Detail Page
       "prizio.feature.scanner": "Barcode Scanner",
@@ -112,18 +111,6 @@
       "pharmacy.gallery.dashboard": "Dashboard Mobile",
       "pharmacy.gallery.inventory": "Inventory Mobile",
       "pharmacy.gallery.reports": "Reports Mobile",
-
-      // Spotify Detail Page
-      "spotify.feature.search": "Song Search",
-      "spotify.feature.search.desc": "Search millions of tracks using the Spotify Web API with real-time results",
-      "spotify.feature.mood": "Mood-Based Generation",
-      "spotify.feature.mood.desc": "Generate playlists by adjusting energy, danceability, positivity, and tempo sliders",
-      "spotify.feature.export": "Direct Export",
-      "spotify.feature.export.desc": "One-click export of generated playlists directly to your Spotify account via OAuth",
-      "spotify.feature.i18n": "Bilingual (EN/ES)",
-      "spotify.feature.i18n.desc": "Full internationalization support with English and Spanish interfaces",
-      "spotify.meta.repo.label": "Repository",
-      "spotify.gallery.mobile": "Mobile",
 
       // Portfolio Cards
       "portfolio.arca.desc": "Non-profit website with blog, gallery, donations, and 5-language support (ES/EN/FR/PT/DE)",
@@ -245,20 +232,6 @@
       "pharmacy.func.title": "Functionality",
       "pharmacy.func.description":
         "A complete pharmacy management system with a modern, responsive UI. Features include secure authentication with email recovery via SendGrid, real-time inventory tracking with stock alerts, billing and receipt management, role-based user administration (Admin/Cashier), and a reporting dashboard. Fully responsive design optimized for desktop and mobile devices.",
-
-      // Spotify Project Page
-      "spotify.breadcrumb.title": "Spotify Playlist Generator",
-      "spotify.info.title": "Project information",
-      "spotify.info.date.label": "Project Date",
-      "spotify.info.date.value": "December 2024",
-      "spotify.info.category.label": "Category",
-      "spotify.info.category.value": "Web Development",
-      "spotify.info.client.label": "Client",
-      "spotify.info.client.value": "Personal Project",
-      "spotify.info.repo": "View on GitHub",
-      "spotify.func.title": "Functionality",
-      "spotify.func.description":
-        "A full-featured Spotify playlist generator with OAuth authentication, song search, mood-based generation (energy, danceability, positivity, tempo sliders), and direct playlist export to your Spotify account. Features include browsing your top tracks, saved music, and generated playlists. Built with React, Node.js, and the Spotify Web API. Supports English and Spanish (i18n).",
     },
     es: {
       // Navigation
@@ -335,7 +308,6 @@
       // Portfolio Cards
       "portfolio.prizio.desc": "App móvil de comparación de precios para Honduras",
       "portfolio.pharmacy.desc": "Sistema de inventario, facturación y gestión de usuarios con autenticación",
-      "portfolio.spotify.desc": "Busca canciones, genera playlists por estado de ánimo y exporta directamente a tu cuenta de Spotify",
 
       // Prizio Detail Page
       "prizio.feature.scanner": "Escaner de Códigos",
@@ -366,18 +338,6 @@
       "pharmacy.gallery.dashboard": "Dashboard Móvil",
       "pharmacy.gallery.inventory": "Inventario Móvil",
       "pharmacy.gallery.reports": "Reportes Móvil",
-
-      // Spotify Detail Page
-      "spotify.feature.search": "Búsqueda de Canciones",
-      "spotify.feature.search.desc": "Busca millones de canciones usando la API Web de Spotify con resultados en tiempo real",
-      "spotify.feature.mood": "Generación por Estado de Ánimo",
-      "spotify.feature.mood.desc": "Genera playlists ajustando controles de energía, bailabilidad, positividad y tempo",
-      "spotify.feature.export": "Exportacion Directa",
-      "spotify.feature.export.desc": "Exportacion con un clic de playlists generadas directamente a tu cuenta de Spotify via OAuth",
-      "spotify.feature.i18n": "Bilingue (EN/ES)",
-      "spotify.feature.i18n.desc": "Soporte completo de internacionalización con interfaces en inglés y español",
-      "spotify.meta.repo.label": "Repositorio",
-      "spotify.gallery.mobile": "Móvil",
 
       // Portfolio Cards
       "portfolio.arca.desc": "Sitio web sin fines de lucro con blog, galeria, donaciónes y soporte en 5 idiomás (ES/EN/FR/PT/DE)",
@@ -499,20 +459,6 @@
       "pharmacy.func.title": "Funcionalidad",
       "pharmacy.func.description":
         "Sistema completo de gestión farmaceutica con interfaz moderna y responsiva. Incluye autenticación segura con recuperación por correo via SendGrid, seguimiento de inventario en tiempo real con alertas de stock, gestión de facturación y recibos, administración de usuarios con roles (Admin/Cajero), y un dashboard de reportes. Diseño totalmente responsivo optimizado para escritorio y móvil.",
-
-      // Spotify Project Page
-      "spotify.breadcrumb.title": "Generador de Playlists de Spotify",
-      "spotify.info.title": "Información del proyecto",
-      "spotify.info.date.label": "Fecha del proyecto",
-      "spotify.info.date.value": "Diciembre 2024",
-      "spotify.info.category.label": "Categoría",
-      "spotify.info.category.value": "Desarrollo Web",
-      "spotify.info.client.label": "Cliente",
-      "spotify.info.client.value": "Proyecto Personal",
-      "spotify.info.repo": "Ver en GitHub",
-      "spotify.func.title": "Funcionalidad",
-      "spotify.func.description":
-        "Generador de playlists de Spotify con autenticación OAuth, búsqueda de canciones, generación por estado de ánimo (controles de energía, bailabilidad, positividad y tempo), y exportación directa a tu cuenta de Spotify. Incluye navegación de tus canciones más escuchadas, musica guardada y playlists generadas. Construido con React, Node.js y la API Web de Spotify. Soporta inglés y español (i18n).",
     },
   };
 

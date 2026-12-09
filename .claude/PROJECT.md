@@ -160,7 +160,8 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 - **PrintShop 504 and Pharmacy removed (2026-12-04)** — by the user's choice, to match
   the CV. Their case studies, messages and images were deleted.
 - **Spotify removed (2026-09-26)** — the weakest project of the set; its case study,
-  messages and images were deleted.
+  messages and images were deleted. On 2026-12-09 its GitHub repo was deleted and the
+  leftovers in `legacy/` (page, card, i18n keys, images) were removed too.
 - **Verifiable claims only** — every number on the site must come from
   something checkable in the project repo (test counts, articles, services, languages).
   Business metrics without evidence (orders/month, inventory accuracy, uptime, staff,

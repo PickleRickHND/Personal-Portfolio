@@ -15,12 +15,11 @@ export function LiveLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 rounded-full border border-[var(--color-rule)] px-5 py-2.5 text-[13px] text-bone-muted transition-colors hover:border-[var(--color-bone)] hover:text-bone sm:px-6 sm:py-3 sm:text-[14px]"
+      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-rule)] px-5 py-2.5 text-[13px] text-bone-muted transition-colors hover:border-[var(--color-bone)] hover:text-bone sm:px-6 sm:py-3 sm:text-[14px]"
     >
       {label}
-      <span aria-hidden="true" className="font-serif text-[18px] leading-none">
-        ↗
-      </span>
+      {/* Misma flecha que el botón Resume: glifo de DM Sans al tamaño del texto */}
+      <span aria-hidden="true">↗</span>
       <span className="sr-only">({newTabLabel})</span>
     </a>
   );

@@ -320,7 +320,11 @@ function MetaCell({
             className="underline decoration-bone-dim underline-offset-4 transition-colors hover:text-cream hover:decoration-current"
           >
             {value}
-            <span aria-hidden="true"> ↗</span>
+            {/* Flecha en DM Sans, igual que en los botones */}
+            <span aria-hidden="true" className="font-sans text-[0.75em]">
+              {" "}
+              ↗
+            </span>
             {newTabLabel ? (
               <span className="sr-only"> ({newTabLabel})</span>
             ) : null}

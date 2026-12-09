@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   getNextProject,
   getProject,
+  getProjectHref,
   portfolio,
   projects,
 } from "../../src/lib/portfolio-data";
@@ -51,6 +52,24 @@ describe("portfolio data", () => {
     expect(getProject("printshop")).toBeUndefined();
     expect(getProject("pharmacy")).toBeUndefined();
     expect(getNextProject("missing")).toBeNull();
+  });
+
+  it("links only deployed projects to their live sites over https", () => {
+    // Dominio pelado: sin protocolo, ruta ni barra final (se muestra tal cual)
+    for (const project of projects) {
+      if (project.url === null) {
+        expect(getProjectHref(project)).toBeNull();
+        continue;
+      }
+      expect(project.url).toMatch(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/);
+      expect(getProjectHref(project)).toBe(`https://${project.url}`);
+    }
+
+    const deployed = projects.filter((p) => p.url !== null).map((p) => p.slug);
+    expect(deployed).toEqual(["siac", "delikatessen", "folium", "arca"]);
+    expect(getProjectHref(getProject("arca")!)).toBe(
+      "https://elarcadehonduras.org"
+    );
   });
 
   it("keeps English and Spanish message keys synchronized", () => {

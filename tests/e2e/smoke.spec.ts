@@ -155,6 +155,19 @@ test.describe("Project detail — SIAC (EN)", () => {
     await expect(page.getByText("sistema-siac.com").first()).toBeVisible();
     await expect(page.locator('main img[src*="siac"]').first()).toBeVisible();
   });
+
+  test("links to the live site in a new tab", async ({ page }) => {
+    await page.goto("/en/work/siac");
+    const live = page.getByRole("link", { name: /View live/i });
+    await expect(live).toBeVisible();
+    await expect(live).toHaveAttribute("href", "https://sistema-siac.com");
+    await expect(live).toHaveAttribute("target", "_blank");
+    await expect(live).toHaveAttribute("rel", /noopener/);
+    // El dominio de la ficha también es clicable
+    await expect(
+      page.getByRole("link", { name: /sistema-siac\.com/ })
+    ).toHaveAttribute("href", "https://sistema-siac.com");
+  });
 });
 
 test.describe("Project detail — Delikatessen (ES)", () => {
@@ -166,6 +179,44 @@ test.describe("Project detail — Delikatessen (ES)", () => {
     await expect(page.getByText("500+").first()).toBeVisible();
     await expect(page.getByText("delikatessenhn.com").first()).toBeVisible();
     await expect(page.locator('main img[src*="deli"]').first()).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Ver en vivo/i })
+    ).toHaveAttribute("href", "https://delikatessenhn.com");
+  });
+});
+
+test.describe("Live site links", () => {
+  test("Folium Labs and El Arca case studies link to production", async ({
+    page,
+  }) => {
+    for (const [slug, href] of [
+      ["folium", "https://folium-labs.com"],
+      ["arca", "https://elarcadehonduras.org"],
+    ]) {
+      await page.goto(`/en/work/${slug}`);
+      await expect(
+        page.getByRole("link", { name: /View live/i })
+      ).toHaveAttribute("href", href);
+    }
+  });
+
+  test("undeployed projects show no live link", async ({ page }) => {
+    for (const slug of ["prizio", "petlab", "equine"]) {
+      await page.goto(`/en/work/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("link", { name: /View live/i })).toHaveCount(0);
+    }
+  });
+
+  test("featured cards link to live sites", async ({ page }) => {
+    await page.goto("/en");
+    const work = page.locator("section#work");
+    await expect(
+      work.locator('a[href="https://sistema-siac.com"]')
+    ).toHaveCount(1);
+    await expect(
+      work.locator('a[href="https://delikatessenhn.com"]')
+    ).toHaveCount(1);
   });
 });
 

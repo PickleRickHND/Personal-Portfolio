@@ -24,6 +24,7 @@ export type Project = {
   mobileGallery?: string[];
   type: ProjectType;
   mode: ProjectVisualMode;
+  /** Dominio público del deploy, sin protocolo (ej. "folium-labs.com"); `null` si no está desplegado. */
   url: string | null;
   featured: boolean;
 };
@@ -228,6 +229,11 @@ const BY_SLUG = new Map(projects.map((p) => [p.slug, p]));
 
 export function getProject(slug: string): Project | undefined {
   return BY_SLUG.get(slug);
+}
+
+/** URL absoluta del sitio en producción, o `null` si el proyecto no está desplegado. */
+export function getProjectHref(project: Pick<Project, "url">): string | null {
+  return project.url ? `https://${project.url}` : null;
 }
 
 /** Returns the next project in ordered list, or `null` when we're at the end. */

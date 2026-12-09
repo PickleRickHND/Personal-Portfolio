@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { motion } from "motion/react";
-import type { Project } from "@/lib/portfolio-data";
+import { getProjectHref, type Project } from "@/lib/portfolio-data";
+import { LiveLink } from "./live-link";
 import { PhoneFloat, PhoneMockupDuo } from "./phone-mockup";
 import { BrowserFrame } from "./browser-frame";
 
@@ -20,6 +21,7 @@ export function Featured({
 }) {
   const t = useTranslations();
   const tp = useTranslations(`projects.${project.i18nKey}`);
+  const liveHref = getProjectHref(project);
 
   return (
     <motion.article
@@ -47,13 +49,22 @@ export function Featured({
         <p className="mb-7 text-[14px] leading-relaxed text-bone-muted md:mb-8 md:max-w-[460px] md:text-[15px]">
           {tp("description")}
         </p>
-        <Link
-          href={`/work/${project.slug}`}
-          className="inline-flex items-center gap-3 rounded-full border border-[var(--color-bone)] px-5 py-2.5 text-[13px] transition-colors hover:bg-bone hover:text-ink sm:px-6 sm:py-3 sm:text-[14px]"
-        >
-          {t("work.cta")}
-          <span className="font-serif text-[20px] leading-none">→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href={`/work/${project.slug}`}
+            className="inline-flex items-center gap-3 rounded-full border border-[var(--color-bone)] px-5 py-2.5 text-[13px] transition-colors hover:bg-bone hover:text-ink sm:px-6 sm:py-3 sm:text-[14px]"
+          >
+            {t("work.cta")}
+            <span className="font-serif text-[20px] leading-none">→</span>
+          </Link>
+          {liveHref ? (
+            <LiveLink
+              href={liveHref}
+              label={t("project.viewLive")}
+              newTabLabel={t("project.newTab")}
+            />
+          ) : null}
+        </div>
       </div>
       <div>
         {project.mode === "phones" ? (

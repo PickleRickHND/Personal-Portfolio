@@ -9,7 +9,13 @@ import { Footer } from "@/components/footer";
 import { ProjectNav } from "@/components/project-nav";
 import { Reveal } from "@/components/reveal";
 import { GalleryCarousel } from "@/components/gallery-carousel";
-import { getNextProject, getProject, projects } from "@/lib/portfolio-data";
+import { LiveLink } from "@/components/live-link";
+import {
+  getNextProject,
+  getProject,
+  getProjectHref,
+  projects,
+} from "@/lib/portfolio-data";
 import { pad2 } from "@/lib/format";
 
 export function generateStaticParams() {
@@ -80,6 +86,7 @@ export default async function ProjectPage({
     parseOutcome(tp.raw("outcomes.c")),
   ].filter((o): o is Outcome => o !== null);
 
+  const liveHref = getProjectHref(project);
   const caseIndex = projects.indexOf(project) + 1;
   const total = projects.length;
 
@@ -101,9 +108,22 @@ export default async function ProjectPage({
             <h1 className="mb-5 break-words font-serif text-[clamp(48px,14vw,180px)] leading-[0.88] tracking-[-0.04em] md:mb-6">
               {project.name}.
             </h1>
-            <p className="mb-10 font-serif text-[clamp(18px,5vw,32px)] italic leading-[1.3] text-bone-muted md:mb-12 md:max-w-[900px]">
+            <p
+              className={`font-serif text-[clamp(18px,5vw,32px)] italic leading-[1.3] text-bone-muted md:max-w-[900px] ${
+                liveHref ? "mb-6 md:mb-8" : "mb-10 md:mb-12"
+              }`}
+            >
               “{tp("tagline")}”
             </p>
+            {liveHref ? (
+              <div className="mb-10 md:mb-12">
+                <LiveLink
+                  href={liveHref}
+                  label={t("project.viewLive")}
+                  newTabLabel={t("project.newTab")}
+                />
+              </div>
+            ) : null}
             <div className="grid grid-cols-2 gap-5 border-t border-[var(--color-rule)] pt-6 md:grid-cols-4 md:gap-6 md:pt-8">
               <MetaCell label={t("project.year")} value={project.year} />
               <MetaCell label={t("project.role")} value={tp("role")} />
@@ -114,6 +134,8 @@ export default async function ProjectPage({
               <MetaCell
                 label={project.url ? t("project.url") : t("project.deployment")}
                 value={project.url ?? t("project.internal")}
+                href={liveHref}
+                newTabLabel={t("project.newTab")}
               />
             </div>
           </Container>
@@ -272,14 +294,40 @@ export default async function ProjectPage({
   );
 }
 
-function MetaCell({ label, value }: { label: string; value: string }) {
+function MetaCell({
+  label,
+  value,
+  href,
+  newTabLabel,
+}: {
+  label: string;
+  value: string;
+  // Si viene, el valor se renderiza como enlace externo (sitio en producción)
+  href?: string | null;
+  newTabLabel?: string;
+}) {
   return (
     <div>
       <div className="mb-2.5 font-mono text-[10px] tracking-[var(--tracking-widest)] text-bone-dim">
         {label}
       </div>
-      <div className="font-serif text-[clamp(18px,2vw,22px)] text-bone">
-        {value}
+      <div className="break-words font-serif text-[clamp(18px,2vw,22px)] text-bone">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-bone-dim underline-offset-4 transition-colors hover:text-cream hover:decoration-current"
+          >
+            {value}
+            <span aria-hidden="true"> ↗</span>
+            {newTabLabel ? (
+              <span className="sr-only"> ({newTabLabel})</span>
+            ) : null}
+          </a>
+        ) : (
+          value
+        )}
       </div>
     </div>
   );

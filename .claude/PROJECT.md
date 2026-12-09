@@ -11,7 +11,7 @@ Deployed to Vercel as an App Router static site with runtime i18n.
 
 | Area | Tech | Version |
 |------|------|---------|
-| Runtime | Node.js / npm | 24.20 / 11.19 |
+| Runtime | Node.js / npm | 26.14 / 11.21 |
 | Framework | Next.js (App Router, Turbopack) | 16.3.3 |
 | UI | React | 19.2.8 |
 | Language | TypeScript | 6.0.3 |
@@ -130,7 +130,7 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
   deleted in a follow-up.
 - **Next.js 16 `proxy.ts`** — the runtime renamed `middleware` → `proxy`. Our
   `src/proxy.ts` re-exports `createMiddleware(routing)` verbatim.
-- **Node.js 24 LTS** — local development and package engines use the supported
+- **Node.js 26 LTS** — local development and package engines use the supported
   LTS line with npm 11; Node.js 20 is no longer part of the runtime contract.
 - **TypeScript 6 and ESLint 9 compatibility window** — TypeScript 7 and ESLint
   10 remain deferred until the parsers and plugins bundled by Next.js declare

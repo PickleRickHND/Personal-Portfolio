@@ -125,7 +125,7 @@ legacy/                     # Sitio anterior, conservado solo como referencia
 
 ## Desarrollo local
 
-- Node.js 24 LTS, versión 24.15 o posterior
+- Node.js 26 LTS, versión 26.14 o posterior
 - npm 11
 
 ```bash

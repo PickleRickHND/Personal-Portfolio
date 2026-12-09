@@ -20,9 +20,9 @@ updates:
       # <6.1 (typescript-eslint#10940). Quitar cuando lo soporte.
       - dependency-name: typescript
         versions: ['>= 7']
-      # @types/node sigue el major del runtime: Node 24 (engines, .nvmrc, Vercel).
+      # @types/node sigue el major del runtime: Node 26 (engines, .nvmrc, Vercel).
       - dependency-name: '@types/node'
-        versions: ['>= 25']
+        versions: ['>= 27']
       # ESLint 10 queda diferido: los plugins que trae eslint-config-next
       # (react, import, jsx-a11y) solo declaran eslint ^9. Quitar cuando lo soporten.
       - dependency-name: eslint

@@ -46,6 +46,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // `next dev` crea AGENTS.md aunque CLAUDE.md ya tenga el bloque de reglas de
+  // Next; el proyecto usa solo CLAUDE.md (bloque mantenido a mano).
+  agentRules: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   images: {
     formats: ["image/avif", "image/webp"],

@@ -100,6 +100,9 @@ describe("portfolio data", () => {
     expect(portfolio.stack.Observability).toEqual(["Sentry"]);
     expect(portfolio.stack.Testing).not.toContain("Sentry");
     expect(portfolio.stack.Backend).toContain("FastAPI");
+    // Stack del puesto en Aduanas
+    expect(portfolio.stack.Languages).toContain("Java");
+    expect(portfolio.stack.Backend).toEqual(expect.arrayContaining(["Spring Boot", "Struts"]));
 
     expect(getProject("spotify")).toBeUndefined();
     expect(getProject("folium")?.url).toBe("folium-labs.com");
@@ -113,7 +116,7 @@ describe("portfolio data", () => {
     const es = JSON.parse(readFileSync(resolve("messages/es.json"), "utf8"));
     const ids = [...portfolio.experience, ...portfolio.education];
 
-    expect(portfolio.experience).toEqual(["decorilla", "freelance"]);
+    expect(portfolio.experience).toEqual(["aduanas", "decorilla", "freelance"]);
     expect(portfolio.education).toContain("unitec");
     for (const id of ids) {
       for (const messages of [en, es]) {
@@ -133,6 +136,9 @@ describe("portfolio data", () => {
     expect(portfolio.stats[0]).toEqual({ n: "5+", labelKey: "projectsBuilt" });
     expect(es.experience.items.decorilla.period).toBe("Ago 2022 - Dic 2026");
     expect(en.experience.items.freelance.period).toBe("Feb 2026 - Present");
+    // Puesto actual, igual que el CV
+    expect(en.experience.items.aduanas.period).toBe("Dec 2026 - Present");
+    expect(es.experience.items.aduanas.role).toBe("Analista de Desarrollo");
   });
 
   it("does not reintroduce stale project claims in either locale", () => {

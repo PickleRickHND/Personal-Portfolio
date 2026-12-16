@@ -32,7 +32,7 @@
     "titleSecond": "Hedman.",
     "cells": {
       "currentlyLabel": "Actualmente",
-      "currentlyValue": "Desarrollo sitios, tiendas en línea y sistemas administrativos como freelance, después de más de cuatro años en remoto para una empresa de Estados Unidos. Disponible para posiciones senior en modalidad remota.",
+      "currentlyValue": "Analista de Desarrollo en Aduanas Honduras, donde trabajo en el sistema aduanero nacional con Java, Spring Boot y Angular. También desarrollo sitios y sistemas administrativos como freelance.",
       "stackLabel": "Stack",
       "stackValue": "TypeScript · PHP · Dart · Python\nNext.js · React · Laravel · Flutter",
       "focusLabel": "Enfoque",
@@ -51,7 +51,7 @@
     "headlineTail": ".",
     "portraitCaption": "Tegucigalpa, 2026",
     "lead": "Llevo más de cuatro años construyendo software que llega a producción: un SaaS contable, tiendas en línea, sitios corporativos y apps móviles con Flutter.",
-    "p1": "Soy hondureño. Trabajé más de cuatro años en remoto para Decorilla, una empresa de diseño de interiores de Estados Unidos, donde mantuve más de 300 tests automatizados con Playwright para su e-commerce. Hoy trabajo como freelance con Next.js, Laravel y Supabase, y cada proyecto sale con pruebas unitarias, de integración y E2E en CI, porque prefiero encontrar los problemas antes que el usuario.",
+    "p1": "Soy hondureño. Trabajé más de cuatro años en remoto para Decorilla, una empresa de diseño de interiores de Estados Unidos, donde mantuve más de 300 tests automatizados con Playwright para su e-commerce. Hoy soy Analista de Desarrollo en Aduanas Honduras y trabajo con Java y Spring Boot. También desarrollo como freelance con Next.js, Laravel y Supabase, y cada proyecto sale con pruebas unitarias, de integración y E2E en CI, porque prefiero encontrar los problemas antes que el usuario.",
     "p2": "Estudié Ingeniería en Sistemas en la Universidad José Cecilio del Valle, tengo certificaciones en desarrollo Full-Stack y Ciencias de la Computación, y curso una Maestría en Ciberseguridad en UNITEC. Trabajo con Claude Code y Cursor: me ayudan a ir más rápido, pero las decisiones de arquitectura las tomo yo."
   },
   "experience": {
@@ -63,6 +63,13 @@
     "experienceLabel": "Experiencia laboral",
     "educationLabel": "Educación",
     "items": {
+      "aduanas": {
+        "period": "Dic 2026 - Presente",
+        "role": "Analista de Desarrollo",
+        "org": "Aduanas Honduras",
+        "location": "Tegucigalpa · Presencial",
+        "summary": "Desarrollo y mantengo SARAH (Sistema Automatizado de Rentas Aduaneras de Honduras), el sistema aduanero nacional, con Java, Spring Boot, Struts, APIs REST y Angular. También analizo requerimientos con las áreas operativas, corrijo incidencias y pruebo los cambios antes de cada paso a producción."
+      },
       "decorilla": {
         "period": "Ago 2022 - Dic 2026",
         "role": "Ingeniero de Sistemas, QA y Desarrollo Web",

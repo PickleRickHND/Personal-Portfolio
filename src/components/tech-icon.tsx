@@ -1,5 +1,6 @@
 import {
   SiAngular,
+  SiApache,
   SiBlender,
   SiClaude,
   SiCypress,
@@ -24,6 +25,7 @@ import {
   SiPostgresql,
   SiPython,
   SiReact,
+  SiSpringboot,
   SiRedis,
   SiSentry,
   SiSupabase,
@@ -35,7 +37,7 @@ import {
   SiVitest,
   SiJest,
 } from "react-icons/si";
-import { FaAws } from "react-icons/fa";
+import { FaAws, FaJava } from "react-icons/fa";
 import { RiOpenaiFill } from "react-icons/ri";
 import type { ComponentType, SVGProps } from "react";
 
@@ -61,6 +63,7 @@ const MAP: Record<string, ComponentType<IconProps>> = {
   // Languages
   TypeScript: SiTypescript,
   JavaScript: SiJavascript,
+  Java: FaJava,
   Dart: SiDart,
   Python: SiPython,
   PHP: SiPhp,
@@ -82,6 +85,9 @@ const MAP: Record<string, ComponentType<IconProps>> = {
   Livewire: SiLivewire,
   Filament: SiFilament,
   FastAPI: SiFastapi,
+  "Spring Boot": SiSpringboot,
+  // Struts es un proyecto de Apache y no tiene ícono propio
+  Struts: SiApache,
   Leaflet: SiLeaflet,
   // Databases
   PostgreSQL: SiPostgresql,

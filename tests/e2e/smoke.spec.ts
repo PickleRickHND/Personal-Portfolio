@@ -65,6 +65,7 @@ test.describe("Experience & education", () => {
     const section = page.locator("section#experience");
     await section.scrollIntoViewIfNeeded();
     await expect(section.getByText("Decorilla Interior Designs").first()).toBeVisible();
+    await expect(section.getByText("Aduanas Honduras").first()).toBeVisible();
     await expect(section.getByText("Master's in Cybersecurity")).toBeVisible();
     await expect(section.getByText("Feb 2026 - Present")).toBeVisible();
   });
@@ -75,6 +76,7 @@ test.describe("Experience & education", () => {
     await section.scrollIntoViewIfNeeded();
     await expect(section.getByText("Maestría en Ciberseguridad")).toBeVisible();
     await expect(section.getByText("Ago 2022 - Dic 2026")).toBeVisible();
+    await expect(section.getByText("Analista de Desarrollo")).toBeVisible();
   });
 });
 

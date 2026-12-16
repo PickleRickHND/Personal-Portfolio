@@ -32,7 +32,7 @@
     "titleSecond": "Hedman.",
     "cells": {
       "currentlyLabel": "Currently",
-      "currentlyValue": "I build websites, online stores, and business systems as a freelancer, after more than four years working remotely for a US company. Available for senior roles on a remote basis.",
+      "currentlyValue": "Development Analyst at Aduanas Honduras, where I work on the national customs system with Java, Spring Boot, and Angular. I also build websites and business systems as a freelancer.",
       "stackLabel": "Stack",
       "stackValue": "TypeScript · PHP · Dart · Python\nNext.js · React · Laravel · Flutter",
       "focusLabel": "Focus",
@@ -51,7 +51,7 @@
     "headlineTail": ".",
     "portraitCaption": "Tegucigalpa, 2026",
     "lead": "More than four years building software that reaches production: an accounting SaaS, online stores, corporate websites, and Flutter mobile apps.",
-    "p1": "I'm from Honduras. I spent more than four years working remotely for Decorilla, a US interior design company, where I maintained 300+ automated Playwright tests for its e-commerce platform. Today I freelance with Next.js, Laravel, and Supabase, and every project ships with unit, integration, and E2E tests in CI, because I'd rather catch problems before the user does.",
+    "p1": "I'm from Honduras. I spent more than four years working remotely for Decorilla, a US interior design company, where I maintained 300+ automated Playwright tests for its e-commerce platform. Today I'm a Development Analyst at Aduanas Honduras, working with Java and Spring Boot. I also freelance with Next.js, Laravel, and Supabase, and every project ships with unit, integration, and E2E tests in CI, because I'd rather catch problems before the user does.",
     "p2": "I studied Systems Engineering at José Cecilio del Valle University, hold certifications in Full-Stack Development and Computer Science, and I'm pursuing a Master's in Cybersecurity at UNITEC. I work with Claude Code and Cursor: they help me move faster, but the architecture calls are mine."
   },
   "experience": {
@@ -63,6 +63,13 @@
     "experienceLabel": "Work experience",
     "educationLabel": "Education",
     "items": {
+      "aduanas": {
+        "period": "Dec 2026 - Present",
+        "role": "Development Analyst",
+        "org": "Aduanas Honduras",
+        "location": "Tegucigalpa · On-site",
+        "summary": "I develop and maintain SARAH (Sistema Automatizado de Rentas Aduaneras de Honduras), the national customs system, with Java, Spring Boot, Struts, REST APIs, and Angular. I also gather requirements from operational areas, fix production issues, and test changes before each release."
+      },
       "decorilla": {
         "period": "Aug 2022 - Dec 2026",
         "role": "Systems Engineer · QA Automation · Full-Stack",

@@ -45,7 +45,7 @@ export const portfolio = {
   },
   // Ids de la sección "Experiencia y educación"; los textos viven en messages
   // (`experience.items.<id>`), en orden cronológico inverso.
-  experience: ["decorilla", "freelance"],
+  experience: ["aduanas", "decorilla", "freelance"],
   education: ["unitec", "ujcv", "codecademy"],
   resume: {
     en: "/resume/Douglas_Hedman_CV_2026_EN.pdf",
@@ -58,9 +58,9 @@ export const portfolio = {
     { n: "5", labelKey: "languages" as const },
   ],
   stack: {
-    Languages: ["TypeScript", "JavaScript", "Dart", "Python", "PHP"],
+    Languages: ["TypeScript", "JavaScript", "Java", "Dart", "Python", "PHP"],
     Frontend: ["Next.js", "React", "Angular", "Flutter", "Tailwind", "Three.js", "Leaflet"],
-    Backend: ["Laravel", "Livewire", "Filament", "Node.js", "FastAPI", "Firebase", "Supabase", "Drizzle"],
+    Backend: ["Laravel", "Livewire", "Filament", "Spring Boot", "Struts", "Node.js", "FastAPI", "Firebase", "Supabase", "Drizzle"],
     Databases: ["PostgreSQL", "MySQL", "Redis"],
     Testing: ["Cypress", "Playwright", "Vitest", "Pest", "Jest", "Flutter Test"],
     Observability: ["Sentry"],

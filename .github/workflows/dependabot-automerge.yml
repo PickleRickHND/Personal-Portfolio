@@ -1,9 +1,15 @@
-# Mergea solos los PRs de Dependabot que son patch/minor cuando todos
-# los checks del PR (Vercel) están en verde. Los major y los PRs sin checks
-# quedan para revisión manual. Pausar: gh workflow disable dependabot-automerge.yml
+# Mergea solos los PRs de Dependabot que son patch/minor cuando el CI terminó
+# en verde (sus tres jobs, REQUIRED_CHECKS) y todos los demás checks del PR
+# (Vercel) también lo están. Los major y los PRs sin checks quedan para revisión
+# manual. Pausar: gh workflow disable dependabot-automerge.yml
 name: Dependabot auto-merge
 
 on:
+  # Corre cuando termina el CI de una rama de Dependabot; el status de Vercel y el
+  # cron quedan como respaldo, pero tampoco mergean sin el CI en verde.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
   status:
   schedule:
     - cron: '30 14 * * 2,5'
@@ -28,6 +34,9 @@ jobs:
     if: >-
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        startsWith(github.event.workflow_run.head_branch, 'dependabot/')) ||
       (github.event_name == 'status' &&
         github.event.state == 'success' &&
         contains(join(github.event.branches.*.name, ' '), 'dependabot/'))
@@ -41,6 +50,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       DRY_RUN: ${{ inputs.dry_run == true }}
+      # Nombres de los jobs de ci.yml (los mismos del ruleset de main).
+      REQUIRED_CHECKS: audit lint-typecheck-unit build-e2e
     steps:
       - name: Mergear el primer PR elegible
         run: |
@@ -91,6 +102,22 @@ jobs:
                 --jq '[.statuses[] | select(.state == "failure" and ((.description // "") | test("^Deployment (was blocked|rate limited)"))) | .context]')
             fi
             pr=$(jq --argjson b "$blocked" '.statusCheckRollup |= map(select(.__typename != "StatusContext" or ([.context] | inside($b) | not)))' <<< "$pr")
+
+            # El CI tiene que haber terminado en verde en el último commit del PR: sin
+            # esta revisión, un status de Vercel que llega antes de que el CI registre
+            # sus checks dejaría pasar el PR.
+            ci_missing=""
+            for check in $REQUIRED_CHECKS; do
+              state=$(jq -r --arg c "$check" '[.statusCheckRollup[]
+                | select(.__typename == "CheckRun" and .name == $c)
+                | (if .status == "COMPLETED" then .conclusion else .status end)]
+                | first // "MISSING"' <<< "$pr")
+              [[ "$state" == SUCCESS ]] || ci_missing+=" $check=$state"
+            done
+            if [[ -n "$ci_missing" ]]; then
+              echo "#$n: el CI no terminó en verde:$ci_missing"
+              continue
+            fi
 
             total=$(jq '.statusCheckRollup | length' <<< "$pr")
             not_green=$(jq -r '[.statusCheckRollup[]

@@ -119,7 +119,7 @@ public/
 └── resume/                 # CV localizado
 tests/
 ├── unit/                   # Contratos de datos y paridad de traducciones
-└── e2e/                    # Flujos Playwright en desktop y mobile
+└── e2e/                    # Flujos Playwright en desktop y mobile, con axe
 legacy/                     # Sitio anterior, conservado solo como referencia
 ```
 
@@ -148,8 +148,10 @@ Abre [http://localhost:3000](http://localhost:3000). El proyecto no requiere var
 ```bash
 npm run verify
 npm run test:e2e
-npm audit
+npm audit --audit-level=moderate
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) corre lo mismo en cada pull request y en cada push a `main`: audit de dependencias, lint, typecheck, pruebas unitarias, build y E2E con Playwright y axe.
 
 Los scripts `scripts/visual-capture.mjs` y `scripts/mobile-capture.mjs` generan evidencia para comparaciones visuales. `scripts/project-capture.mjs` captura desde producción las imágenes de galería de los proyectos (`node scripts/project-capture.mjs folium arca`).
 

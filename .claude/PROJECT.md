@@ -19,7 +19,8 @@ Deployed to Vercel as an App Router static site with runtime i18n.
 | Animation | Motion | 14.14.0 |
 | i18n | next-intl | 4.16.2 |
 | Content | MDX (@next/mdx + remark-gfm) | 16.4.6 / 4.0.1 |
-| Testing | Vitest / Playwright | 5.1.2 / 1.65.1 |
+| Testing | Vitest / Playwright / axe-core | 5.1.2 / 1.65.1 / 4.14.1 |
+| CI | GitHub Actions (`ci.yml`) | audit, lint-typecheck-unit, build-e2e |
 | Deploy | Vercel | Production |
 
 ## Directory Map
@@ -69,9 +70,16 @@ public/
 ├── resume/                     # CV EN/ES
 └── icons/                      # Favicon variants
 tests/e2e/
-└── smoke.spec.ts               # Playwright smoke suite
+├── smoke.spec.ts               # Playwright smoke suite
+├── navigation.spec.ts          # Locale redirect/switch, ES case studies, nav anchors
+├── contact.spec.ts             # Contact channels and resume PDFs
+└── a11y.spec.ts                # axe WCAG 2.2 A/AA on landings and case studies
 tests/unit/
-└── portfolio-data.test.ts      # Data, assets, navigation and i18n contracts
+├── portfolio-data.test.ts      # Data, assets, navigation and i18n contracts
+└── site.test.ts                # Site URL and production-deploy detection
+.github/workflows/
+├── ci.yml                      # Gate de main: audit, lint, typecheck, unit, build, E2E
+└── dependabot-automerge.yml    # Security updates patch/minor tras el CI en verde
 legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 ```
 
@@ -94,6 +102,7 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 - [x] F15 — Seven projects (Spotify removed), verifiable-only claims, Folium/El Arca galleries recaptured from production
 - [x] F16 — CV sync (2026-12-04): SIAC and Delikatessen added, PrintShop 504 and Pharmacy removed, profile copy and toolkit updated (Codex, AWS, Docker, Terraform, Drizzle)
 - [x] F17 — Experience & education section (Decorilla, Freelance, UNITEC, UJCV, Codecademy), project copy refreshed with the humanizer skill (no em dashes, Folium 47 articles/language, Prizio as a finished project) and tablet fix for the featured phone duo
+- [x] F18 — CI en GitHub Actions (`audit`, `lint-typecheck-unit`, `build-e2e`) como gate de `main`, automerge de Dependabot esperando al CI, y pruebas tipo B: redirección y switch de idioma, contacto y CV, axe WCAG 2.2 A/AA y unit de `site.ts`
 
 ## Quality Gates
 
@@ -102,9 +111,10 @@ legacy/                         # Pre-redesign HTML/CSS/JS (rollback safety)
 | `npm run build` | Clean, 24 static pages including sitemap, robots and manifest |
 | `npm run typecheck` | No type errors |
 | `npm run lint` | No errors or warnings |
-| `npm run test:unit` | 5/5, 100% coverage on `portfolio-data.ts` |
-| `npm run test:e2e` | 29 passed, 3 intentional mobile skips (sitemap: 16 URLs) |
-| `npm audit` | 0 known vulnerabilities |
+| `npm run test:unit` | 13/13, 100% coverage on `portfolio-data.ts` and `site.ts` |
+| `npm run test:e2e` | Local (dev, mobile en WebKit): 81 passed, 9 skips intencionales. CI (build, mobile en Chromium): 85 passed, 5 skips (sitemap: 16 URLs) |
+| `npm audit --audit-level=moderate` | 0 known vulnerabilities |
+| CI (`ci.yml`) | `audit`, `lint-typecheck-unit` y `build-e2e` en cada PR y push a `main` |
 | Browser verification | EN/ES landing plus Equine and PetLab case studies clean; no error overlays, blank states or stale public claims |
 | CV verification | 2 A4 pages per locale; email, portfolio, GitHub and LinkedIn links validated; 4 pages visually clean |
 | CV generator | 387 tests pass with `LOG_FORMAT=human`; TypeScript clean; ESLint 0 errors |

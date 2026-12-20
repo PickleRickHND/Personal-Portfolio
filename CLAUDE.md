@@ -4,7 +4,7 @@ Guía para Claude Code al trabajar en este repositorio.
 
 ## Overview
 
-Portfolio personal de Douglas Hedman (Full-Stack Developer). **Node.js 26 + Next.js 16.3 (App Router + Turbopack) + React 19.2 + TypeScript 6 + Tailwind CSS 4.3 + next-intl 4.14 + Motion 14**, deployado en Vercel (proyecto `douglas-hedman-portfolio`, push a `main` auto-deploya).
+Portfolio personal de Douglas Hedman (Full-Stack Developer). **Node.js 26 + Next.js 16 (App Router + Turbopack) + React 19 + TypeScript 6 + Tailwind CSS 4 + next-intl 4 + Motion 14** (versiones exactas en `package.json`), deployado en Vercel (proyecto `douglas-hedman-portfolio`, push a `main` auto-deploya).
 
 > El sitio estático anterior (HTML/CSS/JS puro) vive en `legacy/` solo como referencia histórica. NO se mantiene ni se edita.
 
@@ -42,7 +42,7 @@ Scripts auxiliares en `scripts/`: `visual-capture.mjs` y `mobile-capture.mjs` (c
 ### Datos del portfolio
 
 - **Fuente única: `src/lib/portfolio-data.ts`** — tipos `Project`/`ProjectType`/`ProjectVisualMode`, los 7 proyectos (siac, delikatessen, prizio, petlab, folium, equine, arca) y los datos de contacto/social. Agregar un proyecto = agregar entrada aquí + sus keys i18n + imágenes en `public/`.
-- MDX está configurado en `next.config.ts` (`@next/mdx` + remark-gfm) pero **sin uso actual**: `content/projects/` está vacío; los case studies se renderizan desde `portfolio-data.ts` + mensajes i18n.
+- MDX está configurado en `next.config.ts` (`@next/mdx` + remark-gfm) pero **sin uso actual**: no hay páginas `.mdx` en `src/` ni directorio `content/`; los case studies se renderizan desde `portfolio-data.ts` + mensajes i18n.
 
 ### Componentes (`src/components/`)
 
@@ -81,6 +81,6 @@ Vercel con `framework: nextjs` (`vercel.json`). Push a `main` → build + deploy
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This block is maintained by hand: `agentRules: false` in `next.config.ts` stops `next dev` from writing it or creating `AGENTS.md`, so edit it here like the rest of this file.
 
 <!-- END:nextjs-agent-rules -->

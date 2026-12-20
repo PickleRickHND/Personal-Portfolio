@@ -47,6 +47,16 @@ export const portfolio = {
   // (`experience.items.<id>`), en orden cronológico inverso.
   experience: ["aduanas", "decorilla", "freelance"],
   education: ["unitec", "ujcv", "codecademy"],
+  // Isotipo de cada organización (PNG cuadrado y transparente en `public/img/logos/`,
+  // se muestra sobre un recuadro blanco); `null` usa el ícono genérico de trabajo propio.
+  logos: {
+    aduanas: "/img/logos/aduanas.png",
+    decorilla: "/img/logos/decorilla.png",
+    freelance: null,
+    unitec: "/img/logos/unitec.png",
+    ujcv: "/img/logos/ujcv.png",
+    codecademy: "/img/logos/codecademy.png",
+  },
   resume: {
     en: "/resume/Douglas_Hedman_CV_2026_EN.pdf",
     es: "/resume/Douglas_Hedman_CV_2026_ES.pdf",

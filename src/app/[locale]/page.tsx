@@ -188,6 +188,7 @@ export default async function LandingPage({
                     org={t(`experience.items.${id}.org`)}
                     location={t(`experience.items.${id}.location`)}
                     summary={t(`experience.items.${id}.summary`)}
+                    logo={portfolio.logos[id]}
                   />
                 ))}
               </div>
@@ -206,6 +207,7 @@ export default async function LandingPage({
                     org={t(`experience.items.${id}.org`)}
                     location={t(`experience.items.${id}.location`)}
                     summary={t(`experience.items.${id}.summary`)}
+                    logo={portfolio.logos[id]}
                   />
                 ))}
               </div>

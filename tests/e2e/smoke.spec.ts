@@ -70,6 +70,26 @@ test.describe("Experience & education", () => {
     await expect(section.getByText("Feb 2026 - Present")).toBeVisible();
   });
 
+  test("shows an organization logo tile on every row", async ({ page }) => {
+    await page.goto("/en");
+    const section = page.locator("section#experience");
+    await section.scrollIntoViewIfNeeded();
+    // 3 trabajos + 3 estudios; freelance usa ícono en vez de imagen
+    const tiles = section.getByTestId("timeline-logo");
+    await expect(tiles).toHaveCount(6);
+    const logos = tiles.locator("img");
+    await expect(logos).toHaveCount(5);
+    // Se pide cada imagen por HTTP en vez de leer `naturalWidth`: WebKit aplica
+    // `upgrade-insecure-requests` de la CSP a localhost y ninguna imagen carga en dev.
+    for (const img of await logos.all()) {
+      const src = await img.getAttribute("src");
+      expect(src).toContain("%2Fimg%2Flogos%2F");
+      const res = await page.request.get(src!);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-type"]).toMatch(/^image\//);
+    }
+  });
+
   test("lists jobs and education in ES", async ({ page }) => {
     await page.goto("/es");
     const section = page.locator("section#experience");

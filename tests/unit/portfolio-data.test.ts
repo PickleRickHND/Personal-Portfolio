@@ -127,6 +127,16 @@ describe("portfolio data", () => {
         expect(item.org.length).toBeGreaterThan(0);
       }
     }
+    // Cada fila declara su logo (o `null` explícito) y el archivo existe en public/
+    expect(Object.keys(portfolio.logos).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const logo = portfolio.logos[id];
+      if (logo === null) continue;
+      expect(logo).toMatch(/^\/img\/logos\/[a-z]+\.png$/);
+      expect(existsSync(resolve("public", `.${logo}`))).toBe(true);
+    }
+    // Solo el trabajo freelance va sin logo de organización
+    expect(ids.filter((id) => portfolio.logos[id] === null)).toEqual(["freelance"]);
     // Toda la educación lleva descripción, igual que la maestría
     for (const id of portfolio.education) {
       expect(en.experience.items[id].summary.length).toBeGreaterThan(0);

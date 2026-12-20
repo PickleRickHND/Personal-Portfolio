@@ -126,20 +126,28 @@ export function GalleryCarousel({
       </div>
 
       {length > 1 ? (
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center">
           {frames.map((f, i) => (
+            // El botón mide 24 px de alto y al menos 24 px de ancho alrededor
+            // del punto visible (WCAG 2.5.8, tamaño mínimo del objetivo); el
+            // margen negativo conserva la altura de 6 px de la fila.
             <button
               type="button"
               key={f}
               onClick={() => goTo(i)}
               aria-label={`Ir al slide ${i + 1}`}
               aria-current={i === active}
-              className={`h-1.5 rounded-full transition-all ${
-                i === active
-                  ? "w-8 bg-[var(--color-bone)]"
-                  : "w-1.5 bg-[var(--color-bone-dim)] hover:bg-[var(--color-bone-muted)]"
-              }`}
-            />
+              className="group/dot -my-[9px] flex h-6 items-center rounded-full px-[9px]"
+            >
+              <span
+                aria-hidden
+                className={`block h-1.5 rounded-full transition-all ${
+                  i === active
+                    ? "w-8 bg-[var(--color-bone)]"
+                    : "w-1.5 bg-[var(--color-bone-dim)] group-hover/dot:bg-[var(--color-bone-muted)]"
+                }`}
+              />
+            </button>
           ))}
         </div>
       ) : null}

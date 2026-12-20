@@ -55,7 +55,9 @@ export function ProjectNav({
             </span>
             <span className="truncate font-mono text-[11px] tracking-[var(--tracking-wider)] sm:text-[12px]">
               <span className="hidden sm:inline">{t("brand.back")}</span>
-              <span className="sm:hidden">Index</span>
+              {/* Traducido: el texto visible debe estar contenido en el
+                  aria-label (WCAG 2.5.3); "Index" fijo no lo está en español. */}
+              <span className="sm:hidden">{t("nav.index")}</span>
             </span>
           </Link>
 
